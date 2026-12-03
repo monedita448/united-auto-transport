@@ -435,3 +435,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .nav-cta { gap: 6px; }
   .nav-cta .btn { padding: 8px 10px; font-size: 0.8rem; }
 }
+
+/* ---------- Consent checkboxes (quote form) ---------- */
+.consent-field { margin: 4px 0 14px; }
+.consent-check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.82rem; line-height: 1.5; color: var(--ink-soft); cursor: pointer; }
+.consent-check input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--orange); cursor: pointer; }
+.consent-check a { text-decoration: underline; color: var(--ink); }
+.consent-req { color: var(--ink-faint); }
+.consent-field .error { font-size: 0.78rem; color: #F0644F; margin: 4px 0 0 30px; display: none; }
+.consent-field.has-error .error { display: block; }
+.consent-field.has-error .consent-check input { outline: 2px solid #F0644F; outline-offset: 1px; }

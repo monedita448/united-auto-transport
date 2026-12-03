@@ -154,6 +154,13 @@
         <div class="field"><label for="name">Full Name</label><input type="text" id="name" name="full_name" placeholder="Jane Doe" autocomplete="off" required><div class="error">Required.</div></div>
         <div class="field"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="jane@email.com" autocomplete="off" required><div class="error">Enter a valid email.</div></div>
         <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="(555) 555-5555" autocomplete="off" required><div class="error">Enter a valid phone number.</div></div>
+        <div class="consent-field">
+          <label class="consent-check"><input type="checkbox" name="consent_terms" value="yes" required><span data-consent-text>I agree to the <a href="legal/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and that United Auto Transport may call, text or email me about my quote. <span class="consent-req">(Required)</span></span></label>
+          <div class="error" aria-live="polite">Please check this box to continue.</div>
+        </div>
+        <div class="consent-field">
+          <label class="consent-check"><input type="checkbox" name="marketing_opt_in" value="yes"><span data-consent-text>Yes, I also want offers and updates from United Auto Transport by call, text and email. Consent is not a condition of getting a quote. Message and data rates may apply. Reply STOP to opt out of texts. <span class="consent-req">(Optional)</span></span></label>
+        </div>
         <div class="quote-nav"><button type="button" class="btn btn-outline" data-quote-back>Back</button><button type="button" class="btn btn-primary" data-quote-next>Submit</button></div>
       </div>
 

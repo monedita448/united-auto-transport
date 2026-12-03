@@ -301,11 +301,12 @@
       function validateStep(stepEl) {
         var valid = true;
         stepEl.querySelectorAll('input[required], select[required]').forEach(function (input) {
-          var fieldWrap = input.closest('.field');
+          var fieldWrap = input.closest('.field, .consent-field');
           var isValid = input.value.trim().length > 0;
           if (input.dataset.pattern === 'zip') isValid = /^\d{5}(-\d{4})?$/.test(input.value.trim());
           if (input.type === 'email') isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
           if (input.type === 'tel') isValid = input.value.replace(/\D/g, '').length >= 10;
+          if (input.type === 'checkbox') isValid = input.checked;
           if (fieldWrap) fieldWrap.classList.toggle('has-error', !isValid);
           if (!isValid) valid = false;
         });
@@ -319,6 +320,11 @@
         var nextBtn = e.target.closest('[data-quote-next]');
         var backBtn = e.target.closest('[data-quote-back]');
         var choiceCard = e.target.closest('.choice-card');
+
+        if (e.target.matches && e.target.matches('input[type="checkbox"]')) {
+          var consentWrap = e.target.closest('.consent-field');
+          if (consentWrap) consentWrap.classList.remove('has-error');
+        }
 
         if (choiceCard) {
           var group = choiceCard.closest('[data-choice-group]');
@@ -387,12 +393,27 @@
     function submitFullLead(root) {
       var data = { form_type: 'lead_captured', source: getStoredUtm(), timestamp: new Date().toISOString() };
       root.querySelectorAll('input, select').forEach(function (input) {
-        if (input.name && input.name !== 'company') data[input.name] = input.value;
+        if (input.name && input.name !== 'company' && input.type !== 'checkbox') data[input.name] = input.value;
+      });
+      /* Consent record: sent with the lead only (not to analytics). It stores the exact words shown. */
+      var termsBox = root.querySelector('input[name="consent_terms"]');
+      var marketingBox = root.querySelector('input[name="marketing_opt_in"]');
+      var consentTexts = [];
+      root.querySelectorAll('[data-consent-text]').forEach(function (el) {
+        consentTexts.push(el.textContent.replace(/\s+/g, ' ').trim());
+      });
+      var leadWithConsent = Object.assign({}, data, {
+        consent_terms: termsBox && termsBox.checked ? 'yes' : 'no',
+        marketing_opt_in: marketingBox && marketingBox.checked ? 'yes' : 'no',
+        consent_notice: consentTexts.join(' | '),
+        terms_version: '1.0',
+        privacy_version: '1.0',
+        consent_page: window.location.href.split('#')[0]
       });
       /* 4s minimum: a 4-step form can't be honestly filled faster than that. */
-      if (!isLikelyBot(root, 4000)) {
+      if (!isLikelyBot(root, 4000) && termsBox && termsBox.checked) {
         console.log('[full quote lead] notifying closer:', data);
-        sendLeadWebhook(data);
+        sendLeadWebhook(leadWithConsent);
         pushEvent('lead_captured', data);
       } else {
         console.log('[full quote lead] blocked as likely bot, no closer notified:', data);
