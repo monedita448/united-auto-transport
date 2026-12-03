@@ -238,6 +238,19 @@
       });
     }
 
+    /* Consent record for the callback form: the exact notice text shown on the page,
+       the policy versions, and where it was shown. Sent with the lead only (not to analytics). */
+    function withConsent(payload, form) {
+      var notice = form.querySelector('[data-consent-notice]');
+      return Object.assign({}, payload, {
+        consent_notice: notice ? notice.textContent.replace(/\s+/g, ' ').trim() : '',
+        terms_version: '1.0',
+        privacy_version: '1.0',
+        marketing_opt_in: false,
+        consent_page: window.location.href.split('#')[0]
+      });
+    }
+
     document.querySelectorAll('[data-callback-form]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -255,7 +268,7 @@
         };
         if (!isLikelyBot(form, 1500)) {
           console.log('[callback lead] notifying closer instantly:', payload);
-          sendLeadWebhook(payload);
+          sendLeadWebhook(withConsent(payload, form));
           pushEvent('callback_requested', payload);
         } else {
           console.log('[callback lead] blocked as likely bot, no closer notified:', payload);
