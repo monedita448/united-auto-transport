@@ -6,7 +6,6 @@ meta_description: "Need a car delivered before Christmas and running short on ti
 primary_keyword: ship a car before christmas
 secondary_keywords: last minute car shipping december, expedited car shipping christmas, how late can I ship a car for christmas
 internal_links: /blog/holiday-car-shipping-deadlines-2026, /blog/ship-car-as-christmas-gift, /blog/car-shipping-routes-transit-times, /get-a-quote.html
-video: assets/video/ugc/last-minute-car-shipping-before-christmas.mp4
 ---
 
 # Last-Minute Car Shipping Before Christmas: What Is Still Possible
