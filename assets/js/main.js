@@ -15,21 +15,50 @@
   var CFG = window.UAT_CONFIG || {};
   var PAGE_LOAD_TIME = Date.now();
 
-  /* ---------- Ad / Analytics tracking init ----------
-     Stubs (dataLayer queue, gtag, fbq) are set up immediately so
-     pushEvent() can queue events from the first interaction.
-     Actual <script> injection is deferred until after the page has
-     painted — via requestIdleCallback with a 3 s timeout fallback —
-     keeping third-party JS off the critical rendering path. */
-  (function initAdTracking() {
+  /* ---------- Cookie notice + tracking (Google Analytics, Meta Pixel) ----------
+     Nothing from Google Analytics or the Meta Pixel loads, and no event is sent
+     to them, until the visitor presses Accept. Reject (or a browser Global
+     Privacy Control signal) keeps them off. The choice is remembered in
+     localStorage and can be changed any time with the "Cookie choices" link in
+     the footer. */
+  var CHOICE_KEY = 'uat_cookie_choice';
+  var trackingStarted = false;
+
+  function getChoice() {
+    if (navigator.globalPrivacyControl === true) return 'rejected';
+    try {
+      var v = window.localStorage.getItem(CHOICE_KEY);
+      return v === 'accepted' || v === 'rejected' ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function setChoice(value) {
+    try { window.localStorage.setItem(CHOICE_KEY, value); } catch (e) {}
+  }
+
+  function clearTrackingCookies() {
+    var host = window.location.hostname;
+    var domains = ['', host, '.' + host.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      var ours = name === '_fbp' || name === '_fbc' || name === '_gid' || name === '_gat' || name.indexOf('_ga') === 0;
+      if (!ours) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+
+  function startTracking(immediate) {
+    if (trackingStarted) return;
+    trackingStarted = true;
     var ga4Id = CFG.ga4MeasurementId;
     var metaId = CFG.metaPixelId;
 
-    /* --- Set up stubs immediately so pushEvent() works from any time --- */
+    /* --- Set up stubs so pushEvent() can queue events --- */
     if (ga4Id && ga4Id.indexOf('PLACEHOLDER') === -1) {
       window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      window.gtag = gtag;
+      window.gtag = function () { window.dataLayer.push(arguments); };
     }
 
     if (metaId && metaId.indexOf('PLACEHOLDER') === -1) {
@@ -41,15 +70,14 @@
       })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     }
 
-    /* --- Defer actual script injection until after first paint --- */
     function loadScripts() {
       if (ga4Id && ga4Id.indexOf('PLACEHOLDER') === -1) {
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
         document.head.appendChild(s);
-        gtag('js', new Date());
-        gtag('config', ga4Id);
+        window.gtag('js', new Date());
+        window.gtag('config', ga4Id);
       }
       if (metaId && metaId.indexOf('PLACEHOLDER') === -1) {
         var t = document.createElement('script');
@@ -62,6 +90,9 @@
       }
     }
 
+    if (immediate) { loadScripts(); return; }
+
+    /* Returning visitor who already accepted: wait until after first paint. */
     function scheduleLoad() {
       if (window.requestIdleCallback) {
         window.requestIdleCallback(loadScripts, { timeout: 3000 });
@@ -69,13 +100,14 @@
         setTimeout(loadScripts, 1500);
       }
     }
-
     if (document.readyState === 'complete') {
       scheduleLoad();
     } else {
       window.addEventListener('load', function () { setTimeout(scheduleLoad, 0); });
     }
-  })();
+  }
+
+  if (getChoice() === 'accepted') startTracking(false);
 
   document.addEventListener('DOMContentLoaded', function () {
 
@@ -245,7 +277,7 @@
       return Object.assign({}, payload, {
         consent_notice: notice ? notice.textContent.replace(/\s+/g, ' ').trim() : '',
         terms_version: '1.0',
-        privacy_version: '1.0',
+        privacy_version: '1.1',
         marketing_opt_in: false,
         consent_page: window.location.href.split('#')[0]
       });
@@ -311,7 +343,9 @@
           if (!isValid) valid = false;
         });
         stepEl.querySelectorAll('[data-choice-group]').forEach(function (group) {
-          if (!group.querySelector('.choice-card.selected')) valid = false;
+          var chosen = !!group.querySelector('.choice-card.selected');
+          group.classList.toggle('has-error', !chosen);
+          if (!chosen) valid = false;
         });
         return valid;
       }
@@ -328,8 +362,13 @@
 
         if (choiceCard) {
           var group = choiceCard.closest('[data-choice-group]');
-          group.querySelectorAll('.choice-card').forEach(function (c) { c.classList.remove('selected'); });
+          group.querySelectorAll('.choice-card').forEach(function (c) {
+            c.classList.remove('selected');
+            c.setAttribute('aria-pressed', 'false');
+          });
           choiceCard.classList.add('selected');
+          choiceCard.setAttribute('aria-pressed', 'true');
+          group.classList.remove('has-error');
           var hiddenInput = group.querySelector('input[type="hidden"]');
           if (hiddenInput) hiddenInput.value = choiceCard.dataset.value || '';
         }
@@ -407,7 +446,7 @@
         marketing_opt_in: marketingBox && marketingBox.checked ? 'yes' : 'no',
         consent_notice: consentTexts.join(' | '),
         terms_version: '1.0',
-        privacy_version: '1.0',
+        privacy_version: '1.1',
         consent_page: window.location.href.split('#')[0]
       });
       /* 4s minimum: a 4-step form can't be honestly filled faster than that. */
@@ -481,8 +520,8 @@
         for (var d = 1; d <= daysInMonth; d++) _loop(d);
       }
 
-      function openPanel() { render(); panel.classList.add('dp-open'); }
-      function closePanel() { panel.classList.remove('dp-open'); }
+      function openPanel() { render(); panel.classList.add('dp-open'); input.setAttribute('aria-expanded', 'true'); }
+      function closePanel() { panel.classList.remove('dp-open'); input.setAttribute('aria-expanded', 'false'); }
 
       input.addEventListener('click', function () {
         panel.classList.contains('dp-open') ? closePanel() : openPanel();
@@ -499,7 +538,18 @@
         if (!root.contains(e.target)) closePanel();
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closePanel();
+        if (e.key === 'Escape' && panel.classList.contains('dp-open')) { closePanel(); input.focus(); }
+      });
+      input.setAttribute('aria-haspopup', 'dialog');
+      input.setAttribute('aria-expanded', 'false');
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          openPanel();
+          var firstDay = panel.querySelector('button.dp-day:not([disabled])');
+          /* the panel fades in, so give it a moment before moving focus into it */
+          if (firstDay) setTimeout(function () { firstDay.focus(); }, 80);
+        }
       });
     }
 
@@ -538,10 +588,23 @@
       lead_captured: 'Lead'
     };
 
-    function pushEvent(name, detail) {
+    /* Personal details never go to analytics tools. */
+    var PII_KEYS = ['phone', 'name', 'email', 'full_name', 'callback_name', 'callback_phone'];
+    function scrubPii(detail) {
+      var out = {};
+      Object.keys(detail || {}).forEach(function (k) {
+        if (PII_KEYS.indexOf(k) === -1) out[k] = detail[k];
+      });
+      return out;
+    }
+
+    function pushEvent(name, rawDetail) {
+      var detail = scrubPii(rawDetail);
+      console.log('[analytics]', name, detail);
+      /* No Accept yet (or Reject): nothing is sent to Google or Meta. */
+      if (!trackingStarted) return;
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(Object.assign({ event: name }, detail));
-      console.log('[analytics]', name, detail);
 
       /* GA4: fire generic event, plus mapped conversion event */
       if (window.gtag) {
@@ -564,6 +627,59 @@
         /* Production: also fire Google Ads / Meta conversion events here. */
       });
     });
+
+    /* ---------- 7. Cookie notice + footer "Cookie choices" link ---------- */
+    (function cookieNotice() {
+      var banner = null;
+
+      function closeBanner() {
+        if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+        banner = null;
+      }
+
+      function choose(value) {
+        var wasOn = trackingStarted;
+        setChoice(value);
+        closeBanner();
+        if (value === 'accepted') {
+          startTracking(true);
+        } else if (wasOn) {
+          clearTrackingCookies();
+          window.location.reload();
+        }
+      }
+
+      function openBanner() {
+        if (banner) return;
+        banner = document.createElement('div');
+        banner.className = 'cookie-banner';
+        banner.setAttribute('role', 'dialog');
+        banner.setAttribute('aria-label', 'Cookie notice');
+        banner.innerHTML =
+          '<p>We use Google Analytics and the Meta Pixel to measure site visits and our ads. They only run if you accept. <a href="/legal/privacy.html">Privacy Policy</a></p>' +
+          '<div class="cookie-actions">' +
+          '<button type="button" class="btn btn-outline" data-cookie-choice="rejected">Reject</button>' +
+          '<button type="button" class="btn btn-outline" data-cookie-choice="accepted">Accept</button>' +
+          '</div>';
+        banner.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-cookie-choice]');
+          if (btn) choose(btn.getAttribute('data-cookie-choice'));
+        });
+        document.body.appendChild(banner);
+      }
+
+      var footerBar = document.querySelector('.footer-bottom');
+      if (footerBar && navigator.globalPrivacyControl !== true) {
+        var link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'footer-link-btn';
+        link.textContent = 'Cookie choices';
+        link.addEventListener('click', openBanner);
+        footerBar.appendChild(link);
+      }
+
+      if (getChoice() === null) openBanner();
+    })();
 
   });
 })();

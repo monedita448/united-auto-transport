@@ -116,19 +116,21 @@
           <div class="field"><label for="make">Make</label><input type="text" id="make" name="vehicle_make" placeholder="Toyota" autocomplete="off" required><div class="error">Required.</div></div>
         </div>
         <div class="field"><label for="model">Model</label><input type="text" id="model" name="vehicle_model" placeholder="Camry" autocomplete="off" required><div class="error">Required.</div></div>
-        <div class="field" data-choice-group>
-          <label>Running Condition</label>
-          <div class="choice-row"><div class="choice-card" data-value="operable">Operable</div><div class="choice-card" data-value="inoperable">Inoperable</div></div>
+        <div class="field" data-choice-group role="group" aria-labelledby="grp-condition">
+          <label id="grp-condition">Running Condition</label>
+          <div class="choice-row"><button type="button" class="choice-card" data-value="operable" aria-pressed="false">Operable</button><button type="button" class="choice-card" data-value="inoperable" aria-pressed="false">Inoperable</button></div>
           <input type="hidden" name="vehicle_condition">
+          <div class="error" aria-live="polite">Please choose one.</div>
         </div>
         <div class="quote-nav"><button type="button" class="btn btn-outline" data-quote-back>Back</button><button type="button" class="btn btn-primary" data-quote-next>Continue</button></div>
       </div>
 
       <div class="quote-step">
-        <div class="field" data-choice-group>
-          <label>Transport Type</label>
-          <div class="choice-row"><div class="choice-card" data-value="open">Open Carrier</div><div class="choice-card" data-value="enclosed">Enclosed Carrier</div></div>
+        <div class="field" data-choice-group role="group" aria-labelledby="grp-transport">
+          <label id="grp-transport">Transport Type</label>
+          <div class="choice-row"><button type="button" class="choice-card" data-value="open" aria-pressed="false">Open Carrier</button><button type="button" class="choice-card" data-value="enclosed" aria-pressed="false">Enclosed Carrier</button></div>
           <input type="hidden" name="transport_type">
+          <div class="error" aria-live="polite">Please choose one.</div>
         </div>
         <div class="field">
           <label for="ship-date">Preferred Shipping Date</label>
