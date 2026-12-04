@@ -188,7 +188,7 @@
       });
       document.querySelectorAll('[data-cta-callback-copy]').forEach(function (el) {
         el.textContent = state.isOpen
-          ? 'Request a callback — within minutes'
+          ? 'Request a callback — we call shortly'
           : 'Request a callback — first call at ' + state.openLocal;
       });
     }

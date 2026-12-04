@@ -97,4 +97,4 @@ Yes. Many snowbirds book both directions. Let us know your return plans and we'l
 
 ---
 
-**Ready to send your car south?** [Get your free quote](https://www.united-autotransport.com/get-a-quote.html) in minutes, or [request a callback](https://www.united-autotransport.com/index.html#callback) and a specialist will walk you through your options.
+**Ready to send your car south?** [Get your free quote](https://www.united-autotransport.com/get-a-quote.html) shortly, or [request a callback](https://www.united-autotransport.com/index.html#callback) and a specialist will walk you through your options.
