@@ -498,3 +498,18 @@ section.section-tight[style*="background:var(--navy)"] { border-top: 1px solid v
   }
   .hero-navy .hero-map { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 60%); mask-image: linear-gradient(90deg, #000 0%, #000 38%, transparent 60%); }
 }
+
+/* ---------- Phone hero (<=720px): no photo, the route map + little cars are the background ---------- */
+.hero-car { offset-rotate: auto; }
+.hero-car rect { fill: #F5F7FA; }
+.hero-car.b rect { fill: #9FC1E8; }
+.hero-car .hero-car-glass, .hero-car.b .hero-car-glass { fill: #081226; opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-car { animation-duration: 7s; }
+}
+@media (max-width: 720px) {
+  .hero-photo { display: none; }
+  .hero-navy { padding-top: 160px; background: radial-gradient(ellipse at 50% 0%, #101F3D 0%, #081226 72%); }
+  .hero-navy::after { display: none; }
+  .hero-navy .hero-map { top: 0; bottom: auto; height: 150px; opacity: 0.95; }
+}
