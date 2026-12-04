@@ -467,17 +467,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Call-to-action bands use --navy inline; a hairline keeps them distinct from the page background */
 section.section-tight[style*="background:var(--navy)"] { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
-/* ---------- Hero: map band on top (all screens), copy and callback card below ---------- */
-.hero-navy { padding-top: 180px; background: radial-gradient(ellipse at 50% 0%, #101F3D 0%, #081226 72%); }
+/* ---------- Homepage hero (.hero-home): map band on top, copy and callback card below.
+   Scoped to the homepage so inner-page heroes (.hero-navy without .hero-home) keep their normal spacing. ---------- */
+.hero-navy.hero-home { padding-top: 180px; background: radial-gradient(ellipse at 50% 0%, #101F3D 0%, #081226 72%); }
 .hero-navy .hero-map { top: 0; bottom: auto; height: 170px; opacity: 0.95; }
 .hero-city-label { font-size: 12px; }
 @media (min-width: 1060px) {
-  .hero-navy { padding-top: 210px; }
+  .hero-navy.hero-home { padding-top: 210px; }
   .hero-navy .hero-map { height: 200px; }
   .hero-city-label { font-size: 10.5px; }
 }
 @media (max-width: 720px) {
-  .hero-navy { padding-top: 160px; }
+  .hero-navy.hero-home { padding-top: 160px; }
   .hero-navy .hero-map { height: 150px; }
   .hero-city-label { font-size: 10px; }
 }
