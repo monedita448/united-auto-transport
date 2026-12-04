@@ -38,5 +38,9 @@ window.UAT_CONFIG = {
   // place and lead data just logs to the console instead of failing.
   leadWebhookUrl: "https://script.google.com/macros/s/AKfycbyfWug7CHAfG9lAUMLf4dq5n8TA8AXnTgmKhNBer5mQq0itBx6LnJqObJEgnxeKnPz30w/exec",
   ga4MeasurementId: "G-7YE5S67H6F",
-  metaPixelId: "1154904137901908"
+  metaPixelId: "1154904137901908",
+
+  // Website chat assistant: the Web app URL of the chat Apps Script (uat-chat-agent/Code.gs, ends in /exec).
+  // Leave it empty and the chat button is not shown.
+  chatUrl: ""
 };

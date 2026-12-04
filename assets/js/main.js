@@ -276,8 +276,8 @@
       var notice = form.querySelector('[data-consent-notice]');
       return Object.assign({}, payload, {
         consent_notice: notice ? notice.textContent.replace(/\s+/g, ' ').trim() : '',
-        terms_version: '1.0',
-        privacy_version: '1.2',
+        terms_version: '1.1',
+        privacy_version: '1.3',
         marketing_opt_in: false,
         consent_page: window.location.href.split('#')[0]
       });
@@ -445,8 +445,8 @@
         consent_terms: termsBox && termsBox.checked ? 'yes' : 'no',
         marketing_opt_in: marketingBox && marketingBox.checked ? 'yes' : 'no',
         consent_notice: consentTexts.join(' | '),
-        terms_version: '1.0',
-        privacy_version: '1.2',
+        terms_version: '1.1',
+        privacy_version: '1.3',
         consent_page: window.location.href.split('#')[0]
       });
       /* 4s minimum: a 4-step form can't be honestly filled faster than that. */
@@ -679,6 +679,89 @@
       }
 
       if (getChoice() === null) openBanner();
+    })();
+
+    /* ---------- 8. Website chat assistant ----------
+       Only a small button is added to the page. The chat window (its CSS and JS) is fetched the
+       first time a visitor asks for it, so it costs nothing on first load. The assistant itself
+       runs in a separate Google Apps Script (UAT_CONFIG.chatUrl); leave chatUrl empty to hide it. */
+    window.UAT_track = pushEvent;   /* lets chat.js report a chat lead through the same consent-gated path */
+    (function chatLauncher() {
+      var url = CFG.chatUrl;
+      var okUrl = url && (url.indexOf('https://') === 0 || url.indexOf('http://localhost') === 0 || url.indexOf('http://127.0.0.1') === 0);
+      if (!okUrl || url.indexOf('PLACEHOLDER') !== -1) return;
+
+      var loading = null;
+      function loadChat() {
+        if (window.UATChat) return Promise.resolve();
+        if (loading) return loading;
+        loading = new Promise(function (resolve, reject) {
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = '/assets/css/chat.min.css';
+          var script = document.createElement('script');
+          script.src = '/assets/js/chat.min.js';
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = function () { loading = null; reject(new Error('chat failed to load')); };
+          document.head.appendChild(css);
+          document.head.appendChild(script);
+        });
+        return loading;
+      }
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'uat-chat-launcher';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.setAttribute('aria-label', 'Chat with our AI assistant');
+      btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span>';
+      document.body.appendChild(btn);
+
+      var nudge = null;
+      function hideNudge() {
+        if (nudge && nudge.parentNode) nudge.parentNode.removeChild(nudge);
+        nudge = null;
+      }
+      function openChat() {
+        hideNudge();
+        loadChat().then(
+          function () { window.UATChat.open(btn); },
+          function () { window.location.href = 'tel:' + (CFG.phoneTel || ''); }
+        );
+      }
+      btn.addEventListener('click', openChat);
+      /* warm the files up as soon as the visitor shows interest, so the window opens instantly */
+      ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) {
+        btn.addEventListener(ev, function () { loadChat(); }, { once: true, passive: true });
+      });
+
+      /* a gentle, dismissible offer once per visit: the visitor decides whether to chat */
+      var seen = false;
+      try { seen = window.sessionStorage.getItem('uat_chat_nudge') === '1'; } catch (e) {}
+      if (!seen) {
+        setTimeout(function () {
+          if (document.documentElement.classList.contains('uat-chat-open')) return;
+          try { window.sessionStorage.setItem('uat_chat_nudge', '1'); } catch (e) {}
+          nudge = document.createElement('div');
+          nudge.className = 'uat-chat-nudge';
+          var open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'uat-nudge-open';
+          open.textContent = 'Questions? Chat with our AI assistant';
+          open.addEventListener('click', openChat);
+          var x = document.createElement('button');
+          x.type = 'button';
+          x.className = 'uat-nudge-x';
+          x.setAttribute('aria-label', 'Dismiss');
+          x.textContent = '\u00d7';
+          x.addEventListener('click', hideNudge);
+          nudge.appendChild(open);
+          nudge.appendChild(x);
+          document.body.appendChild(nudge);
+          setTimeout(hideNudge, 14000);
+        }, 9000);
+      }
     })();
 
   });
