@@ -18,7 +18,7 @@ tpl = open(os.path.join(REPO, "routes/california-to-new-york-car-shipping.html")
 # shared chrome from the route page (paths are already ../ relative, which matches /blog/)
 SVG_TO_HEADER = tpl[tpl.index('<a href="#main" class="skip-link">'):tpl.index('<main id="main">')]
 FOOTER_TO_END = tpl[tpl.index("</main>") + len("</main>"):tpl.index("</body>")]
-FONTS = tpl[tpl.index('<link rel="preconnect"'):tpl.index('<!-- PROGRAMMATIC')].strip()
+FONTS = tpl[tpl.index('<link rel="preload" href="/assets/fonts/'):tpl.index('<!-- PROGRAMMATIC')].strip()
 e = html.escape
 
 

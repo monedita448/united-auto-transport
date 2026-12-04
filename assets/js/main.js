@@ -277,7 +277,7 @@
       return Object.assign({}, payload, {
         consent_notice: notice ? notice.textContent.replace(/\s+/g, ' ').trim() : '',
         terms_version: '1.0',
-        privacy_version: '1.1',
+        privacy_version: '1.2',
         marketing_opt_in: false,
         consent_page: window.location.href.split('#')[0]
       });
@@ -446,7 +446,7 @@
         marketing_opt_in: marketingBox && marketingBox.checked ? 'yes' : 'no',
         consent_notice: consentTexts.join(' | '),
         terms_version: '1.0',
-        privacy_version: '1.1',
+        privacy_version: '1.2',
         consent_page: window.location.href.split('#')[0]
       });
       /* 4s minimum: a 4-step form can't be honestly filled faster than that. */

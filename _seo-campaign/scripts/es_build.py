@@ -22,7 +22,7 @@ tpl = open(os.path.join(REPO, "routes/california-to-new-york-car-shipping.html")
 deeper = lambda s: s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
 SVG_TO_HEADER = deeper(tpl[tpl.index('<a href="#main" class="skip-link">'):tpl.index('<main id="main">')])
 FOOTER_TO_END = deeper(tpl[tpl.index("</main>") + len("</main>"):tpl.index("</body>")])
-FONTS = deeper(tpl[tpl.index('<link rel="preconnect"'):tpl.index('<!-- PROGRAMMATIC')].strip())
+FONTS = deeper(tpl[tpl.index('<link rel="preload" href="/assets/fonts/'):tpl.index('<!-- PROGRAMMATIC')].strip())
 
 
 def fecha(d):
