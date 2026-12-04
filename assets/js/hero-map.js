@@ -1,8 +1,8 @@
 /* =========================================================
    UNITED AUTO TRANSPORT — HERO ROUTE MAP
    Vanilla JS, no dependencies. Builds the decorative pickup → delivery
-   route map into the #heroMap <svg> declared in index.html, behind the
-   headline and the callback card (.hero-navy/.hero-map in style.css).
+   route map into the #heroMap <svg> declared in index.html, in the band
+   above the headline (.hero-navy/.hero-map in style.css).
    Kept as its own small file rather than folded into main.min.js so it
    can be reviewed, disabled, or removed independently of the rest of
    the site's tracking/form/nav logic.
@@ -10,9 +10,10 @@
    the page that's purely decorative, so it's the one safe to drop
    without touching anything that captures a lead.
 
-   Two layouts: the wide map used beside the truck photo on desktop/tablet,
-   and a compact portrait map for phones (<= 720px), where there is no
-   photo and little cars drive the routes instead of a dot.
+   Two compositions: a wide band for tablets/desktops and a compact one for
+   phones (<= 720px). Little cars shuttle back and forth along both routes —
+   pure CSS animation (offset-path), nothing runs per frame in JavaScript, and
+   the animation pauses while the band is scrolled out of view.
    ========================================================= */
 (function () {
   var svg = document.getElementById('heroMap');
@@ -24,28 +25,27 @@
   function el(tag) { return document.createElementNS(NS, tag); }
 
   // Positions are illustrative (relative placement, not surveyed lat/long).
-  var WIDE = {
-    viewBox: '0 0 1000 460', fit: 'xMidYMid slice', w: 1000, h: 460, dots: 100, cars: false,
+  var BAND = {
+    viewBox: '0 0 1000 180', w: 1000, h: 180, dots: 90, carW: 18, carH: 9,
     cities: [
-      { n: 'SEATTLE', x: 60, y: 40 }, { n: 'PORTLAND', x: 55, y: 75 }, { n: 'SAN FRANCISCO', x: 48, y: 230 },
-      { n: 'LOS ANGELES', x: 120, y: 320 }, { n: 'SAN DIEGO', x: 140, y: 345 }, { n: 'PHOENIX', x: 225, y: 330 },
-      { n: 'DENVER', x: 345, y: 195 }, { n: 'SALT LAKE CITY', x: 230, y: 175 }, { n: 'DALLAS', x: 490, y: 345 },
-      { n: 'HOUSTON', x: 510, y: 405 }, { n: 'MINNEAPOLIS', x: 550, y: 85 }, { n: 'CHICAGO', x: 645, y: 150 },
-      { n: 'KANSAS CITY', x: 525, y: 210 }, { n: 'NASHVILLE', x: 660, y: 270 }, { n: 'ATLANTA', x: 700, y: 320 },
-      { n: 'MIAMI', x: 775, y: 490 }, { n: 'DETROIT', x: 725, y: 140 }, { n: 'WASHINGTON DC', x: 825, y: 210 },
-      { n: 'NEW YORK', x: 875, y: 165 }, { n: 'BOSTON', x: 930, y: 140 }
+      { n: 'SEATTLE', x: 50, y: 26 }, { n: 'PORTLAND', x: 46, y: 48 }, { n: 'SAN FRANCISCO', x: 30, y: 88 },
+      { n: 'LOS ANGELES', x: 86, y: 128 }, { n: 'SAN DIEGO', x: 110, y: 148 }, { n: 'PHOENIX', x: 190, y: 138 },
+      { n: 'SALT LAKE CITY', x: 190, y: 76 }, { n: 'DENVER', x: 290, y: 98 }, { n: 'MINNEAPOLIS', x: 430, y: 38 },
+      { n: 'KANSAS CITY', x: 430, y: 92 }, { n: 'DALLAS', x: 400, y: 136 }, { n: 'HOUSTON', x: 420, y: 162 },
+      { n: 'CHICAGO', x: 520, y: 60 }, { n: 'DETROIT', x: 590, y: 52 }, { n: 'NASHVILLE', x: 540, y: 108 },
+      { n: 'ATLANTA', x: 600, y: 132 }, { n: 'WASHINGTON DC', x: 800, y: 92 }, { n: 'NEW YORK', x: 880, y: 66 },
+      { n: 'BOSTON', x: 940, y: 46 }, { n: 'MIAMI', x: 700, y: 166 }
     ],
     routes: [
-      { a: { n: 'SEATTLE', x: 60, y: 40 }, b: { n: 'DALLAS', x: 490, y: 345 }, d: 'M60,40 Q275,98 490,345' },
-      { a: { n: 'LOS ANGELES', x: 120, y: 320 }, b: { n: 'NEW YORK', x: 875, y: 165 }, d: 'M120,320 Q497,104 875,165' }
+      { a: { n: 'SEATTLE', x: 50, y: 26 }, b: { n: 'MIAMI', x: 700, y: 166, side: 'end' }, d: 'M50,26 Q480,40 700,166' },
+      { a: { n: 'LOS ANGELES', x: 86, y: 128 }, b: { n: 'NEW YORK', x: 880, y: 66 }, d: 'M86,128 Q480,0 880,66' }
     ]
   };
 
-  // Phone layout: a compact band above the headline (no photo on phones). Seattle -> Miami and
-  // Los Angeles -> New York both fit a narrow screen; labels near the right edge flip to the left
-  // of their dot ('end'). Illustrative placement, like the wide map.
+  // Phone layout: a compact band so Seattle -> Miami and Los Angeles -> New York both fit a narrow
+  // screen. Labels near the right edge flip to the left of their dot ('end').
   var PHONE = {
-    viewBox: '0 0 375 150', fit: 'xMidYMid meet', w: 375, h: 150, dots: 46, cars: true, carW: 14, carH: 7,
+    viewBox: '0 0 375 150', w: 375, h: 150, dots: 46, carW: 14, carH: 7,
     cities: [
       { n: 'SEATTLE', x: 24, y: 24 }, { n: 'PORTLAND', x: 22, y: 44 }, { n: 'SAN FRANCISCO', x: 14, y: 80 },
       { n: 'LOS ANGELES', x: 36, y: 110 }, { n: 'SAN DIEGO', x: 48, y: 126 }, { n: 'PHOENIX', x: 90, y: 118 },
@@ -64,7 +64,7 @@
   // A little top-down car, nose pointing along +x so CSS motion-path can steer it.
   function car(d, cls, delay, cw, ch) {
     var g = el('g');
-    g.setAttribute('class', 'hero-traveler hero-car' + cls);
+    g.setAttribute('class', 'hero-car' + cls);
     var body = el('rect');
     body.setAttribute('x', -cw / 2); body.setAttribute('y', -ch / 2); body.setAttribute('width', cw); body.setAttribute('height', ch); body.setAttribute('rx', ch * 0.38);
     var glass = el('rect');
@@ -77,10 +77,10 @@
   }
 
   function build() {
-    var cfg = phone.matches ? PHONE : WIDE;
+    var cfg = phone.matches ? PHONE : BAND;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute('viewBox', cfg.viewBox);
-    svg.setAttribute('preserveAspectRatio', cfg.fit);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 
     // Deterministic ambient scatter so the map looks identical on every load/SSR.
     var seed = 42;
@@ -135,17 +135,12 @@
       });
 
       if (!reduced) {
-        if (cfg.cars) {
-          // two cars per route, spread out; negative delays start them mid-route right away
-          svg.appendChild(car(r.d, idx === 1 ? ' b' : '', -(idx * 1.7), cfg.carW, cfg.carH));
-          svg.appendChild(car(r.d, idx === 1 ? ' b' : '', -(idx * 1.7) - 3, cfg.carW, cfg.carH));
-        } else {
-          var trav = el('circle');
-          trav.setAttribute('class', 'hero-traveler' + (idx === 1 ? ' b' : ''));
-          trav.setAttribute('r', 3.6);
-          trav.style.offsetPath = "path('" + r.d + "')";
-          svg.appendChild(trav);
-        }
+        // Two cars per route, half a trip apart, so one is always heading each way; the second
+        // route is offset a little so the four cars never move in lockstep. Negative delays start
+        // them mid-route right away.
+        var shift = idx * 2.25;
+        svg.appendChild(car(r.d, idx === 1 ? ' b' : '', -shift, cfg.carW, cfg.carH));
+        svg.appendChild(car(r.d, idx === 1 ? ' b' : '', -shift - 4.5, cfg.carW, cfg.carH));
       }
     });
   }
@@ -154,4 +149,11 @@
   // Rebuild when the screen crosses the phone breakpoint (rotation, resizing a window).
   if (phone.addEventListener) phone.addEventListener('change', build);
   else if (phone.addListener) phone.addListener(build);
+
+  // Don't animate what nobody can see (saves battery and CPU once the visitor scrolls down).
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      svg.classList.toggle('hero-map-paused', !entries[0].isIntersecting);
+    }).observe(svg);
+  }
 })();
