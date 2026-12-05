@@ -15,8 +15,8 @@
   var CFG = window.UAT_CONFIG || {};
   var PAGE_LOAD_TIME = Date.now();
 
-  /* ---------- Cookie notice + tracking (Google Analytics, PostHog, Meta Pixel) ----------
-     Nothing from Google Analytics, PostHog or the Meta Pixel loads, and no event is sent
+  /* ---------- Cookie notice + tracking (Google Analytics, Meta Pixel) ----------
+     Nothing from Google Analytics or the Meta Pixel loads, and no event is sent
      to them, until the visitor presses Accept. Reject (or a browser Global
      Privacy Control signal) keeps them off. The choice is remembered in
      localStorage and can be changed any time with the "Cookie choices" link in
@@ -37,40 +37,15 @@
   }
 
   function clearTrackingCookies() {
-    /* Stop PostHog from writing its state back as the page unloads. */
-    if (window.posthog && typeof window.posthog.set_config === 'function') {
-      try { window.posthog.set_config({ disable_persistence: true }); } catch (e) {}
-    }
     var host = window.location.hostname;
     var domains = ['', host, '.' + host.replace(/^www\./, '')];
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      var ours = name === '_fbp' || name === '_fbc' || name === '_gid' || name === '_gat' || name.indexOf('_ga') === 0 || name.indexOf('ph_') === 0;
+      var ours = name === '_fbp' || name === '_fbc' || name === '_gid' || name === '_gat' || name.indexOf('_ga') === 0;
       if (!ours) return;
       domains.forEach(function (d) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
       });
-    });
-    /* PostHog also keeps its state in localStorage under ph_* keys. */
-    try {
-      Object.keys(window.localStorage).forEach(function (k) {
-        if (k.indexOf('ph_') === 0) window.localStorage.removeItem(k);
-      });
-    } catch (e) {}
-  }
-
-  function postHogReady(key) {
-    return key && key.indexOf('PLACEHOLDER') === -1;
-  }
-
-  /* PostHog's standard loader: a stub that queues calls, then array.js from
-     PostHog's asset host replaces it. Only called once the visitor accepts. */
-  function loadPostHog(key, host) {
-    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split('.'); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement('script')).type = 'text/javascript', p.crossOrigin = 'anonymous', p.async = !0, p.src = s.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js', (r = t.getElementsByTagName('script')[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = 'posthog', u.people = u.people || [], u.toString = function (t) { var e = 'posthog'; return 'posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e }, u.people.toString = function () { return u.toString(1) + '.people (stub)' }, o = 'init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id alias set_config startSessionRecording stopSessionRecording captureException get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug'.split(' '), n = 0; n < o.length; n++) g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
-    window.posthog.init(key, {
-      api_host: host || 'https://us.i.posthog.com',
-      defaults: '2025-05-24',
-      person_profiles: 'identified_only'
     });
   }
 
@@ -112,9 +87,6 @@
         if (ref) ref.parentNode.insertBefore(t, ref);
         window.fbq('init', metaId);
         window.fbq('track', 'PageView');
-      }
-      if (postHogReady(CFG.posthogKey)) {
-        loadPostHog(CFG.posthogKey, CFG.posthogHost);
       }
     }
 
@@ -401,6 +373,21 @@
           if (hiddenInput) hiddenInput.value = choiceCard.dataset.value || '';
         }
 
+        var sizeToggle = e.target.closest('[data-size-toggle]');
+        if (sizeToggle) setSizeOpen(sizeToggle.closest('[data-size-picker]'), sizeToggle.getAttribute('aria-expanded') !== 'true');
+        if (choiceCard && choiceCard.closest('[data-size-picker]')) {
+          var picker = choiceCard.closest('[data-size-picker]');
+          var shownUse = picker.querySelector('.size-current use');
+          var tileUse = choiceCard.querySelector('use');
+          if (shownUse && tileUse) shownUse.setAttribute('href', tileUse.getAttribute('href'));
+          var shownLabel = picker.querySelector('[data-size-label]');
+          var tileName = choiceCard.querySelector('.size-name');
+          if (shownLabel && tileName) shownLabel.textContent = tileName.textContent;
+          picker.querySelector('[data-size-toggle]').classList.add('has-value');
+          setSizeOpen(picker, false);
+          picker.querySelector('[data-size-toggle]').focus();
+        }
+
         if (nextBtn) {
           if (!validateStep(steps[current])) return;
           var eventName = current < steps.length - 1 ? 'quote_step_' + (current + 1) + '_complete' : 'quote_form_submitted';
@@ -411,6 +398,23 @@
           render();
         }
         if (backBtn) { current = Math.max(current - 1, 0); render(); }
+      });
+
+      /* Vehicle-size drop-down: opens/closes the panel; Escape closes it and returns focus to the button. */
+      function setSizeOpen(picker, open) {
+        if (!picker) return;
+        var btn = picker.querySelector('[data-size-toggle]');
+        var panel = picker.querySelector('.size-panel');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.hidden = !open;
+      }
+      root.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var picker = e.target.closest && e.target.closest('[data-size-picker]');
+        if (picker && !picker.querySelector('.size-panel').hidden) {
+          setSizeOpen(picker, false);
+          picker.querySelector('[data-size-toggle]').focus();
+        }
       });
 
       initZipLookup(root);
@@ -646,11 +650,6 @@
       if (window.fbq && META_EVENT_MAP[name]) {
         window.fbq('track', META_EVENT_MAP[name]);
       }
-
-      /* PostHog: same event name and scrubbed detail */
-      if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(name, detail);
-      }
     }
 
     /* Click-to-call tracking — fires before the tel: link navigates away */
@@ -689,7 +688,7 @@
         banner.setAttribute('role', 'dialog');
         banner.setAttribute('aria-label', 'Cookie notice');
         banner.innerHTML =
-          '<p>We use Google Analytics, PostHog and the Meta Pixel to measure site visits and our ads. They only run if you accept. <a href="/legal/privacy.html">Privacy Policy</a></p>' +
+          '<p>We use Google Analytics and the Meta Pixel to measure site visits and our ads. They only run if you accept. <a href="/legal/privacy.html">Privacy Policy</a></p>' +
           '<div class="cookie-actions">' +
           '<button type="button" class="btn btn-outline" data-cookie-choice="rejected">Reject</button>' +
           '<button type="button" class="btn btn-outline" data-cookie-choice="accepted">Accept</button>' +
