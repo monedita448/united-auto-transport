@@ -40,6 +40,12 @@ window.UAT_CONFIG = {
   ga4MeasurementId: "G-7YE5S67H6F",
   metaPixelId: "1154904137901908",
 
+  // PostHog product analytics (project "Default project", US cloud). The phc_
+  // key is PostHog's public project key: it is meant to sit in browser code,
+  // like the GA4 and Pixel IDs above. Loads only after the visitor accepts.
+  posthogKey: "phc_pJjJYg2fXr3K8Vp8yEQ7JeAqivRyWdGDwft9ojtEUAEd",
+  posthogHost: "https://us.i.posthog.com",
+
   // Website chat assistant: the Web app URL of the chat Apps Script (uat-chat-agent/Code.gs, ends in /exec).
   // Leave it empty and the chat button is not shown.
   chatUrl: ""
