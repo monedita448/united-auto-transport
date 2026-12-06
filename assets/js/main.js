@@ -226,7 +226,7 @@
     /* ---------- 3. Mobile nav + sticky CTA bar ---------- */
     var navToggle = document.querySelector('.nav-toggle');
     var navLinks = document.querySelector('.nav-links');
-    if (navToggle && navLinks) {
+    if (navToggle && navLinks && !navToggle.closest('.hdr2')) {
       navToggle.addEventListener('click', function () {
         navLinks.classList.toggle('nav-open');
         navLinks.style.display = navLinks.classList.contains('nav-open') ? 'flex' : '';
@@ -234,6 +234,46 @@
     }
     if (document.querySelector('.sticky-cta-bar')) {
       document.body.classList.add('has-sticky-cta');
+    }
+
+    /* Header v2: hover menus open from CSS; this adds the mobile menu, tap-to-open for touch screens, and Escape / outside-click to close. */
+    var hdr2 = document.querySelector('.site-header.hdr2');
+    if (hdr2) {
+      var h2Toggle = hdr2.querySelector('.nav-toggle');
+      var h2Nav = hdr2.querySelector('.nav-links');
+      var h2Mobile = window.matchMedia('(max-width: 1059px)');
+      var h2Hover = window.matchMedia('(hover: hover)');
+      var closeDrops = function (except) {
+        hdr2.querySelectorAll('.dropdown.open').forEach(function (d) {
+          if (d !== except) { d.classList.remove('open'); d.querySelector('.nav-drop-btn').setAttribute('aria-expanded', 'false'); }
+        });
+      };
+      var setMenu = function (open) {
+        h2Nav.classList.toggle('nav-open', open);
+        h2Nav.style.display = open ? 'flex' : '';
+        h2Toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open) closeDrops(null);
+      };
+      h2Toggle.addEventListener('click', function () { setMenu(!h2Nav.classList.contains('nav-open')); });
+      hdr2.querySelectorAll('.nav-drop-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!h2Mobile.matches && h2Hover.matches) return;   // mouse on a computer: the menu opens on hover
+          var d = btn.parentNode, willOpen = !d.classList.contains('open');
+          closeDrops(d);
+          d.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        closeDrops(null);
+        if (h2Nav.classList.contains('nav-open')) { setMenu(false); h2Toggle.focus(); }
+      });
+      document.addEventListener('click', function (e) {
+        if (!hdr2.contains(e.target)) { closeDrops(null); if (h2Mobile.matches) setMenu(false); }
+      });
+      var h2Resize = function () { if (!h2Mobile.matches) setMenu(false); };
+      if (h2Mobile.addEventListener) h2Mobile.addEventListener('change', h2Resize); else if (h2Mobile.addListener) h2Mobile.addListener(h2Resize);
     }
 
     /* ---------- 4. FAQ accordion ---------- */

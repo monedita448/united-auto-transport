@@ -555,3 +555,62 @@ html.uat-chat-open .uat-chat-launcher, html.uat-chat-open .uat-chat-nudge { disp
 .link-btn:hover { color: #F0644F; }
 .add-vehicle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 18px; padding: 13px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: #9FC1E8; font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
 .add-vehicle:hover { border-color: var(--orange); color: var(--ink); }
+
+/* ---------- Header v2 (.hdr2): hover menus (Transport Options, Who We Serve), Shipping Cost Calculator button,
+   and a real mobile menu. Everything is scoped to .hdr2 so any page still on the old header looks as before. ---------- */
+.hdr2 .nav-row { gap: 20px; }
+.hdr2 .nav-links { gap: 22px; }
+.nav-drop-btn { display: inline-flex; align-items: center; gap: 5px; padding: 10px 0; background: none; border: 0; font: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1; color: var(--ink-soft); cursor: pointer; transition: color 0.2s; }
+.nav-drop-btn:hover, .dropdown:hover .nav-drop-btn, .dropdown:focus-within .nav-drop-btn { color: var(--ink); }
+.nav-drop-btn .icon { transition: transform 0.2s; }
+.dropdown:hover .nav-drop-btn .icon, .dropdown.open .nav-drop-btn .icon { transform: rotate(180deg); }
+.hdr2 .dropdown-menu { top: calc(100% + 10px); min-width: 250px; z-index: 5; }
+.hdr2 .dropdown-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.hdr2 .dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.hdr2 .dropdown-menu a.menu-more { margin-top: 6px; padding-top: 13px; border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-sm) var(--radius-sm); color: #9FC1E8; font-weight: 700; }
+.nav-calc { gap: 8px; white-space: nowrap; }
+.nav-call { gap: 8px; white-space: nowrap; }
+.nav-calc .lbl-short { display: none; }
+.nav-mobile-cta { display: none; }
+@media (max-width: 1279px) {
+  .hdr2 .nav-calc .lbl-long { display: none; }
+  .hdr2 .nav-calc .lbl-short { display: inline; }
+  .hdr2 .nav-links { gap: 18px; }
+  .hdr2 .nav-row { gap: 14px; padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 1059px) {
+  .site-header.hdr2 .nav-links { display: none; }
+  .site-header.hdr2 .nav-cta { display: flex; }
+  .site-header.hdr2 .nav-toggle { display: inline-flex; }
+  .site-header.hdr2 .nav-call { display: none; }
+  .site-header.hdr2 .nav-links.nav-open { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 18px; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5); max-height: calc(100vh - 130px); overflow-y: auto; }
+  .hdr2 .nav-links.nav-open > a, .hdr2 .nav-links.nav-open .nav-drop-btn { display: flex; width: 100%; justify-content: space-between; padding: 16px 4px; font-size: 1rem; border-bottom: 1px solid var(--border); color: var(--ink); }
+  .hdr2 .nav-links.nav-open .dropdown { width: 100%; }
+  .hdr2 .nav-links.nav-open .dropdown-menu { position: static; display: none; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 4px 0 8px 12px; background: none; border: 0; border-bottom: 1px solid var(--border); box-shadow: none; }
+  .hdr2 .nav-links.nav-open .dropdown-menu::before { display: none; }
+  .hdr2 .nav-links.nav-open .dropdown.open .dropdown-menu { display: block; }
+  .hdr2 .nav-links.nav-open .dropdown-menu a { padding: 13px 8px; font-size: 0.95rem; color: var(--ink-soft); }
+  .hdr2 .nav-links.nav-open .dropdown-menu a.menu-more { margin-top: 0; padding-top: 13px; border-top: 0; }
+  .hdr2 .nav-links.nav-open .nav-mobile-cta { display: grid; gap: 10px; margin-top: 16px; }
+  .hdr2 .nav-links.nav-open .nav-mobile-cta .btn { justify-content: center; width: 100%; padding: 14px; font-size: 1rem; }
+}
+@media (max-width: 560px) {
+  .site-header.hdr2 .nav-calc { display: none; }
+}
+
+/* Header v2 fit: one row, nothing wraps, a little wider than the page column */
+.site-header.hdr2 .nav-row { max-width: 1340px; margin: 0 auto; }
+.hdr2 .brand { flex: none; white-space: nowrap; }
+.hdr2 .nav-links > a, .hdr2 .nav-drop-btn { white-space: nowrap; }
+.hdr2 .nav-cta .btn { white-space: nowrap; }
+@media (min-width: 1060px) and (max-width: 1179px) {
+  .hdr2 .nav-links { gap: 14px; }
+  .hdr2 .nav-links > a, .hdr2 .nav-drop-btn { font-size: 0.86rem; }
+  .hdr2 .nav-cta .btn { padding: 10px 12px; font-size: 0.88rem; }
+  .hdr2 .brand { font-size: 1.02rem; }
+}
+
+/* Header v2: keep button text colors inside the nav (the nav link color would otherwise win) */
+.hdr2 .nav-links .btn-primary, .hdr2 .nav-cta .btn-primary { color: var(--on-orange); }
+.hdr2 .nav-links .btn-outline, .hdr2 .nav-cta .btn-outline { color: var(--ink); }
+.hdr2 .nav-links .btn-primary:hover { color: var(--on-orange); }
