@@ -536,3 +536,22 @@ html.uat-chat-open .uat-chat-launcher, html.uat-chat-open .uat-chat-nudge { disp
 .size-card.selected { border-color: var(--orange); }
 .size-card.selected .size-name { font-weight: 800; }
 @media (max-width: 420px) { .size-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Calculator: Year / Make / Model suggestion lists and "Add another vehicle" ---------- */
+.combo { position: relative; }
+.combo input { padding-right: 38px; }
+.combo::after { content: ''; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--ink-faint); border-bottom: 2px solid var(--ink-faint); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.combo-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; max-height: 260px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-lift); }
+.combo-list[hidden] { display: none; }
+.combo-opt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--ink); cursor: pointer; }
+.combo-opt small { color: var(--ink-faint); font-size: 0.76rem; white-space: nowrap; }
+.combo-opt[aria-selected="true"], .combo-opt:hover { background: var(--surface-alt); }
+.combo-opt mark { background: none; color: #9FC1E8; font-weight: 800; }
+.combo-note { padding: 9px 12px; font-size: 0.78rem; color: var(--ink-faint); line-height: 1.4; }
+.vehicle-block.extra { margin-top: 24px; padding-top: 22px; border-top: 1px dashed var(--border-strong); }
+.vehicle-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; font-weight: 800; font-size: 1rem; }
+.vehicle-head[hidden], .link-btn[hidden], .add-vehicle[hidden] { display: none; }
+.link-btn { background: none; border: 0; padding: 6px 4px; color: var(--ink-soft); font: inherit; font-size: 0.82rem; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.link-btn:hover { color: #F0644F; }
+.add-vehicle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 18px; padding: 13px; border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: #9FC1E8; font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.add-vehicle:hover { border-color: var(--orange); color: var(--ink); }

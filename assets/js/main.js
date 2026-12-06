@@ -366,6 +366,7 @@
           if (input.dataset.pattern === 'zip') isValid = /^\d{5}(-\d{4})?$/.test(input.value.trim());
           if (input.type === 'email') isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
           if (input.type === 'tel') isValid = input.value.replace(/\D/g, '').length >= 10;
+          if (input.dataset.pattern === 'year') { var yr = input.value.trim(); isValid = /^\d{4}$/.test(yr) && +yr >= 1900 && +yr <= new Date().getFullYear() + 1; }
           if (input.type === 'checkbox') isValid = input.checked;
           if (fieldWrap) fieldWrap.classList.toggle('has-error', !isValid);
           if (!isValid) valid = false;
@@ -445,6 +446,207 @@
         }
       });
 
+      /* ---------- Vehicle fields: Year / Make / Model suggestion lists + "Add another vehicle" ----------
+         The make/model database (assets/data/vehicles.json, from the public NHTSA vehicle registry) is only
+         downloaded when a visitor first opens one of these fields. Anything not in the list can still be typed. */
+      var vehiclePromise = null, vehicleData = { makes: [], models: {} };
+      function loadVehicles() {
+        if (!vehiclePromise) {
+          vehiclePromise = fetch('/assets/data/vehicles.json')
+            .then(function (r) { if (!r.ok) throw new Error('vehicles'); return r.json(); })
+            .then(function (d) { vehicleData = d; return d; })
+            .catch(function () { return vehicleData; });
+        }
+        return vehiclePromise;
+      }
+      var YEARS = (function () { var y = new Date().getFullYear() + 1, a = []; for (; y >= 1900; y--) a.push(String(y)); return a; })();
+      var MAKE_ALIASES = { chevy: 'Chevrolet', vw: 'Volkswagen', mercedes: 'Mercedes-Benz', benz: 'Mercedes-Benz', harley: 'Harley-Davidson', 'harley davidson': 'Harley-Davidson', 'land-rover': 'Land Rover', rolls: 'Rolls-Royce', dodge: 'Dodge', 'ram trucks': 'RAM' };
+      function findMake(v) {
+        v = (v || '').trim().toLowerCase();
+        if (!v) return null;
+        if (MAKE_ALIASES[v] && vehicleData.models[MAKE_ALIASES[v]]) return MAKE_ALIASES[v];
+        for (var i = 0; i < vehicleData.makes.length; i++) if (vehicleData.makes[i].toLowerCase() === v) return vehicleData.makes[i];
+        return null;
+      }
+      function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function mark(text, q) {
+        var i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+        return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+      }
+      function rank(list, q, limit) {
+        var lq = q.toLowerCase(), starts = [], inside = [];
+        list.forEach(function (name) {
+          var i = name.toLowerCase().indexOf(lq);
+          if (i === 0) starts.push(name); else if (i > 0) inside.push(name);
+        });
+        return starts.concat(inside).slice(0, limit);
+      }
+
+      /* A text box with a pick-list under it (keyboard: arrows, Enter, Escape). getItems(query, typed) returns
+         { items: [{ label, value, hint, make }], note }. "typed" is false when the list was opened by a click. */
+      function makeCombo(input, getItems, onPick) {
+        var wrap = document.createElement('div');
+        wrap.className = 'combo';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        var list = document.createElement('ul');
+        list.className = 'combo-list';
+        list.setAttribute('role', 'listbox');
+        list.id = input.id + '-list';
+        list.hidden = true;
+        wrap.appendChild(list);
+        input.setAttribute('role', 'combobox');
+        input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-expanded', 'false');
+        input.setAttribute('aria-controls', list.id);
+        var items = [], active = -1, typed = false;
+
+        function close() {
+          list.hidden = true;
+          active = -1;
+          input.setAttribute('aria-expanded', 'false');
+          input.removeAttribute('aria-activedescendant');
+        }
+        function setActive(i) {
+          active = i;
+          Array.prototype.forEach.call(list.querySelectorAll('[role="option"]'), function (li, n) { li.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+          var li = list.querySelector('[role="option"][data-i="' + i + '"]');
+          if (li) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+        }
+        function open() {
+          var q = input.value.trim();
+          var res = getItems(q, typed);
+          items = res.items;
+          list.innerHTML = '';
+          items.forEach(function (it, i) {
+            var li = document.createElement('li');
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.className = 'combo-opt';
+            li.dataset.i = i;
+            li.id = list.id + '-' + i;
+            li.innerHTML = '<span>' + mark(it.label, typed ? q : '') + '</span>' + (it.hint ? '<small>' + esc(it.hint) + '</small>' : '');
+            list.appendChild(li);
+          });
+          var note = res.note || (typed && q && !items.length ? 'No match. Keep typing and we will use what you enter.' : '');
+          if (note) {
+            var n = document.createElement('li');
+            n.className = 'combo-note';
+            n.setAttribute('role', 'presentation');
+            n.textContent = note;
+            list.appendChild(n);
+          }
+          if (!items.length && !note) { close(); return; }
+          list.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+          active = -1;
+          if (!typed) {
+            var cur = items.map(function (it) { return it.value.toLowerCase(); }).indexOf(q.toLowerCase());
+            if (q && cur >= 0) setActive(cur);
+          }
+        }
+        function pick(i) {
+          var it = items[i];
+          if (!it) return;
+          input.value = it.value;
+          var fld = input.closest('.field');
+          if (fld) fld.classList.remove('has-error');
+          close();
+          if (onPick) onPick(it);
+        }
+
+        input.addEventListener('focus', function () { typed = false; loadVehicles().then(function () { if (document.activeElement === input) open(); }); });
+        input.addEventListener('click', function () { if (list.hidden) { typed = false; open(); } });
+        input.addEventListener('input', function () { typed = true; loadVehicles().then(open); });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { typed = false; open(); } else setActive(Math.min(active + 1, items.length - 1)); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.hidden) setActive(Math.max(active - 1, 0)); }
+          else if (e.key === 'Enter') { if (!list.hidden && active >= 0) { e.preventDefault(); pick(active); } }
+          else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); e.stopPropagation(); close(); } }
+          else if (e.key === 'Tab') close();
+        });
+        input.addEventListener('blur', function () { setTimeout(close, 120); });
+        list.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          var li = e.target.closest('[role="option"]');
+          if (li) pick(Number(li.dataset.i));
+        });
+      }
+
+      function initVehicleBlock(block) {
+        var yearIn = block.querySelector('[data-combo="year"]');
+        var makeIn = block.querySelector('[data-combo="make"]');
+        var modelIn = block.querySelector('[data-combo="model"]');
+        makeCombo(yearIn, function (q, typed) {
+          var list = typed && q ? YEARS.filter(function (y) { return y.indexOf(q) === 0; }) : YEARS;
+          return { items: list.map(function (y) { return { label: y, value: y }; }) };
+        });
+        makeCombo(makeIn, function (q, typed) {
+          var list = typed && q ? rank(vehicleData.makes, q, 80) : vehicleData.makes;
+          return { items: list.map(function (m) { return { label: m, value: m }; }) };
+        }, function () {
+          var mk = findMake(makeIn.value);
+          if (mk && modelIn.value && vehicleData.models[mk].indexOf(modelIn.value) < 0) modelIn.value = '';
+        });
+        makeCombo(modelIn, function (q, typed) {
+          var mk = findMake(makeIn.value);
+          if (mk) {
+            var all = vehicleData.models[mk] || [];
+            var list = typed && q ? rank(all, q, 120) : all;
+            return { items: list.map(function (m) { return { label: m, value: m }; }), note: all.length ? '' : 'Type your model, we will use what you enter.' };
+          }
+          if (!q || q.length < 2) return { items: [], note: 'Pick a make first, or start typing a model.' };
+          var found = [];
+          Object.keys(vehicleData.models).forEach(function (make) {
+            rank(vehicleData.models[make], q, 6).forEach(function (m) { found.push({ label: m, value: m, hint: make, make: make }); });
+          });
+          var lq = q.toLowerCase();
+          found.sort(function (a, b) { return (a.label.toLowerCase().indexOf(lq) === 0 ? 0 : 1) - (b.label.toLowerCase().indexOf(lq) === 0 ? 0 : 1) || a.label.length - b.label.length; });
+          return { items: found.slice(0, 40) };
+        }, function (it) { if (it.make) makeIn.value = it.make; });
+      }
+
+      var MAX_VEHICLES = 5;
+      var firstVehicle = root.querySelector('[data-vehicle]');
+      var vehicleTemplate = firstVehicle ? firstVehicle.cloneNode(true) : null;   // untouched copy, taken before anything is typed
+      var extraWrap = root.querySelector('[data-extra-vehicles]');
+      var addVehicleBtn = root.querySelector('[data-add-vehicle]');
+      var vehicleSeq = 1;
+      function renumberVehicles() {
+        var blocks = root.querySelectorAll('[data-vehicle]');
+        Array.prototype.forEach.call(blocks, function (b, i) {
+          b.querySelector('[data-vehicle-head]').hidden = blocks.length < 2;
+          b.querySelector('[data-vehicle-num]').textContent = 'Vehicle ' + (i + 1);
+          b.querySelector('[data-remove-vehicle]').hidden = i === 0;
+        });
+        if (addVehicleBtn) addVehicleBtn.hidden = blocks.length >= MAX_VEHICLES;
+      }
+      if (firstVehicle && addVehicleBtn && extraWrap && vehicleTemplate) {
+        initVehicleBlock(firstVehicle);
+        addVehicleBtn.addEventListener('click', function () {
+          if (root.querySelectorAll('[data-vehicle]').length >= MAX_VEHICLES) return;
+          vehicleSeq++;
+          var n = vehicleSeq, node = vehicleTemplate.cloneNode(true);
+          node.classList.add('extra');
+          Array.prototype.forEach.call(node.querySelectorAll('[id]'), function (el) { el.id = el.id + '-' + n; });
+          Array.prototype.forEach.call(node.querySelectorAll('label[for]'), function (el) { el.setAttribute('for', el.getAttribute('for') + '-' + n); });
+          Array.prototype.forEach.call(node.querySelectorAll('[aria-labelledby]'), function (el) { el.setAttribute('aria-labelledby', el.getAttribute('aria-labelledby') + '-' + n); });
+          Array.prototype.forEach.call(node.querySelectorAll('[aria-controls]'), function (el) { el.setAttribute('aria-controls', el.getAttribute('aria-controls') + '-' + n); });
+          Array.prototype.forEach.call(node.querySelectorAll('input[name]'), function (el) { el.name = el.name + '_' + n; });
+          extraWrap.appendChild(node);
+          initVehicleBlock(node);
+          renumberVehicles();
+          var trigger = node.querySelector('.size-trigger');
+          if (trigger) { trigger.focus(); node.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        });
+        root.addEventListener('click', function (e) {
+          var rm = e.target.closest('[data-remove-vehicle]');
+          if (!rm) return;
+          var blk = rm.closest('[data-vehicle]');
+          if (blk && blk !== firstVehicle) { blk.parentNode.removeChild(blk); renumberVehicles(); addVehicleBtn.focus(); }
+        });
+      }
+
       initZipLookup(root);
       render();
     }
@@ -494,6 +696,17 @@
       root.querySelectorAll('input, select').forEach(function (input) {
         if (input.name && input.name !== 'company' && input.type !== 'checkbox') data[input.name] = input.value;
       });
+      /* More than one vehicle: list the extra ones in plain words so they reach the lead email even if a column is missing. */
+      var extras = [];
+      root.querySelectorAll('[data-vehicle].extra').forEach(function (b) {
+        function val(p) { var i = b.querySelector('input[name^="' + p + '_"]'); return i ? i.value.trim() : ''; }
+        var extra = [val('vehicle_year'), val('vehicle_make'), val('vehicle_model')].join(' ').replace(/\s+/g, ' ').trim();
+        var tile = b.querySelector('.size-card.selected .size-name');
+        var cond = val('vehicle_condition');
+        var bits = [tile ? tile.textContent : '', cond ? cond.charAt(0).toUpperCase() + cond.slice(1) : ''].filter(Boolean).join(', ');
+        extras.push(extra + (bits ? ' (' + bits + ')' : ''));
+      });
+      if (extras.length) { data.vehicle_count = String(extras.length + 1); data.additional_vehicles = extras.join('; '); }
       /* Consent record: sent with the lead only (not to analytics). It stores the exact words shown. */
       var termsBox = root.querySelector('input[name="consent_terms"]');
       var marketingBox = root.querySelector('input[name="marketing_opt_in"]');
@@ -509,6 +722,7 @@
         privacy_version: '1.3',
         consent_page: window.location.href.split('#')[0]
       });
+      if (extras.length) leadWithConsent.vehicle_model = (data.vehicle_model || '') + ' | ADDITIONAL VEHICLES: ' + extras.join('; ');
       /* 4s minimum: a 4-step form can't be honestly filled faster than that. */
       if (!isLikelyBot(root, 4000) && termsBox && termsBox.checked) {
         console.log('[full quote lead] notifying closer:', data);
