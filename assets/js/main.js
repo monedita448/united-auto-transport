@@ -293,7 +293,7 @@
        Two lightweight, zero-dependency, zero-friction checks that catch
        the overwhelming majority of generic form-spam bots without adding
        any UX cost for real visitors:
-       1. Honeypot: a field named "company" hidden off-screen via CSS
+       1. Honeypot: a field named "zz_trap_field" (a name browsers do not autofill) hidden off-screen via CSS
           (.hp-field). Real visitors never see or fill it; most bots that
           auto-fill every field in the DOM do.
        2. Time-trap: rejects submissions that arrive faster than a human
@@ -308,7 +308,7 @@
        Cloudflare Turnstile is the recommended next layer, since it can
        verify a token server-side and is lower-friction than reCAPTCHA. */
     function isLikelyBot(root, minMs) {
-      var honeypot = root.querySelector('input[name="company"]');
+      var honeypot = root.querySelector('input[name="zz_trap_field"]');
       if (honeypot && honeypot.value.trim() !== '') return true;
       if (Date.now() - PAGE_LOAD_TIME < minMs) return true;
       return false;
@@ -734,7 +734,7 @@
     function submitFullLead(root) {
       var data = { form_type: 'lead_captured', source: getStoredUtm(), timestamp: new Date().toISOString() };
       root.querySelectorAll('input, select').forEach(function (input) {
-        if (input.name && input.name !== 'company' && input.type !== 'checkbox') data[input.name] = input.value;
+        if (input.name && input.name !== 'zz_trap_field' && input.type !== 'checkbox') data[input.name] = input.value;
       });
       /* More than one vehicle: list the extra ones in plain words so they reach the lead email even if a column is missing. */
       var extras = [];
