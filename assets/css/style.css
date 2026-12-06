@@ -614,3 +614,8 @@ html.uat-chat-open .uat-chat-launcher, html.uat-chat-open .uat-chat-nudge { disp
 .hdr2 .nav-links .btn-primary, .hdr2 .nav-cta .btn-primary { color: var(--on-orange); }
 .hdr2 .nav-links .btn-outline, .hdr2 .nav-cta .btn-outline { color: var(--ink); }
 .hdr2 .nav-links .btn-primary:hover { color: var(--on-orange); }
+
+/* Hero button pair: the Call button's text changes with office hours ("Call now", "Call - leave a message"),
+   so let it wrap inside its box instead of pushing out past the card. */
+.hero-cta-row .btn { min-width: 0; white-space: normal; text-align: center; padding-left: 14px; padding-right: 14px; }
+.hero-cta .cta-line { flex-wrap: wrap; justify-content: center; text-align: center; line-height: 1.2; }

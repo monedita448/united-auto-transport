@@ -212,7 +212,8 @@
           : 'Closed · opens ' + state.openLocal + ' your time';
       });
       document.querySelectorAll('[data-cta-call-copy]').forEach(function (el) {
-        el.textContent = state.isOpen ? 'Call now' : 'Call — leave a message';
+        /* the header button is small, so it gets the short wording */
+        el.textContent = state.isOpen ? 'Call now' : (el.closest('.nav-cta') ? 'Call us' : 'Call — leave a message');
       });
       document.querySelectorAll('[data-cta-callback-copy]').forEach(function (el) {
         el.textContent = state.isOpen
