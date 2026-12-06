@@ -39,7 +39,7 @@ FALLBACK_RULES = [
     ("generic-dealer", ("dealer", "auction", "inventory", "wholesale", "fleet")),
     ("generic-florida", ("florida", "snowbird", "miami", "orlando", "tampa")),
     ("generic-desert", ("arizona", "texas", "california", "nevada", "mexico", "utah", "desert")),
-    ("generic-home", ("college", "student", "relocation", "gift", "online", "bought", "home", "move")),
+    ("generic-home", ("door", "college", "student", "relocation", "gift", "online", "bought", "home", "move")),
 ]
 
 
@@ -54,7 +54,7 @@ def pic(slug):
 
 def cover(slug, lang, depth, title):
     p, pre = pic(slug), "../" * depth
-    alt = html.escape((ALTS.get(slug, {}).get(lang) or title), quote=True)
+    alt = html.escape((ALTS.get(slug, {}).get(lang) or ALTS.get(p, {}).get(lang) or title), quote=True)
     return (f'<img class="post-cover" src="{pre}assets/images/blog/{p}.webp" srcset="{pre}assets/images/blog/{p}-sm.webp 600w, '
             f'{pre}assets/images/blog/{p}.webp 1024w" sizes="(max-width: 780px) 100vw, 780px" alt="{alt}" width="1024" height="683" '
             f'fetchpriority="high" decoding="async">\n')

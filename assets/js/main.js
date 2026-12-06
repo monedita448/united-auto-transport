@@ -237,6 +237,65 @@
       document.body.classList.add('has-sticky-cta');
     }
 
+    /* Blog pictures, safety net: a blog card or post page that was added without a picture (for example by the daily
+       publishing routine) borrows a generic photo here, using the same keyword rules as the builder scripts. Pages that
+       already have their pictures are left alone. */
+    (function () {
+      var path = window.location.pathname;
+      var isPost = /\/blog\/[^/]+\.html$/.test(path) && !/\/blog\/index\.html$/.test(path);
+      var cards = document.querySelectorAll('.blog-card:not(.has-img)');
+      var cover = document.querySelector('.blog-prose');
+      if (!cards.length && !(isPost && cover && !cover.querySelector('.post-cover'))) return;
+      var RULES = [
+        ['generic-military', ['military', 'pcs', 'veteran']],
+        ['generic-luxury', ['enclosed', 'luxury', 'exotic', 'classic']],
+        ['generic-winter', ['winter', 'snow', 'christmas', 'holiday', 'thanksgiving']],
+        ['generic-dealer', ['dealer', 'auction', 'inventory', 'wholesale', 'fleet']],
+        ['generic-florida', ['florida', 'snowbird', 'miami', 'orlando', 'tampa']],
+        ['generic-desert', ['arizona', 'texas', 'california', 'nevada', 'mexico', 'utah', 'desert']],
+        ['generic-home', ['door', 'college', 'student', 'relocation', 'gift', 'online', 'bought', 'home', 'move']]
+      ];
+      function pickPic(slug) {
+        for (var i = 0; i < RULES.length; i++) {
+          for (var j = 0; j < RULES[i][1].length; j++) if (slug.indexOf(RULES[i][1][j]) !== -1) return RULES[i][0];
+        }
+        return 'generic-highway';
+      }
+      function slugOf(url) {
+        return (url || '').split('?')[0].split('#')[0].replace(/\.html$/, '').split('/').pop();
+      }
+      cards.forEach(function (card) {
+        var img = document.createElement('img');
+        img.className = 'blog-card-img';
+        img.src = '/assets/images/blog/' + pickPic(slugOf(card.getAttribute('href'))) + '-sm.webp';
+        img.alt = '';
+        img.width = 600;
+        img.height = 400;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var body = document.createElement('div');
+        body.className = 'blog-card-body';
+        while (card.firstChild) body.appendChild(card.firstChild);
+        card.appendChild(img);
+        card.appendChild(body);
+        card.classList.add('has-img');
+      });
+      if (isPost && cover && !cover.querySelector('.post-cover')) {
+        var pic = pickPic(slugOf(path));
+        var h1 = document.querySelector('h1');
+        var big = document.createElement('img');
+        big.className = 'post-cover';
+        big.src = '/assets/images/blog/' + pic + '.webp';
+        big.srcset = '/assets/images/blog/' + pic + '-sm.webp 600w, /assets/images/blog/' + pic + '.webp 1024w';
+        big.sizes = '(max-width: 780px) 100vw, 780px';
+        big.alt = h1 ? h1.textContent.trim() : '';
+        big.width = 1024;
+        big.height = 683;
+        big.decoding = 'async';
+        cover.insertBefore(big, cover.firstChild);
+      }
+    })();
+
     /* Header v2: hover menus open from CSS; this adds the mobile menu, tap-to-open for touch screens, and Escape / outside-click to close. */
     var hdr2 = document.querySelector('.site-header.hdr2');
     if (hdr2) {
