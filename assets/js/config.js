@@ -48,5 +48,5 @@ window.UAT_CONFIG = {
 
   // Website chat assistant: the Web app URL of the chat Apps Script (uat-chat-agent/Code.gs, ends in /exec).
   // Leave it empty and the chat button is not shown.
-  chatUrl: ""
+  chatUrl: "https://script.google.com/macros/s/AKfycbz_pmO3LiXEyUwCod63WcdcpSRbO0VKzS-2NKdtrl62EBUsV6XajP6L5fInJ_q1WP4d/exec"
 };
