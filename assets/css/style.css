@@ -619,3 +619,11 @@ html.uat-chat-open .uat-chat-launcher, html.uat-chat-open .uat-chat-nudge { disp
    so let it wrap inside its box instead of pushing out past the card. */
 .hero-cta-row .btn { min-width: 0; white-space: normal; text-align: center; padding-left: 14px; padding-right: 14px; }
 .hero-cta .cta-line { flex-wrap: wrap; justify-content: center; text-align: center; line-height: 1.2; }
+
+/* ---------- Blog pictures: a cover photo on every post and a photo on top of every blog card ---------- */
+.blog-prose .post-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0 0 32px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft); background: var(--surface); }
+.blog-card.has-img { padding: 0; gap: 0; overflow: hidden; }
+.blog-card-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface); transition: transform 0.35s var(--ease); }
+.blog-card.has-img:hover .blog-card-img { transform: scale(1.04); }
+.blog-card-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 26px; }
+@media (prefers-reduced-motion: reduce) { .blog-card-img { transition: none; } .blog-card.has-img:hover .blog-card-img { transform: none; } }
