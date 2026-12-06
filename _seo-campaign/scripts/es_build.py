@@ -18,6 +18,49 @@ CUT = datetime.date.fromisoformat(os.environ.get("CUTOFF", datetime.date.today()
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 e = html.escape
 
+
+# ---- Blog pictures -------------------------------------------------------------------------------------------
+# Every post has a cover photo assets/images/blog/<slug>.webp (1024x683) and a card thumbnail <slug>-sm.webp (600x400).
+# A post that has no photo of its own yet borrows a generic one chosen from words in its slug, so a new post always
+# gets a good-looking picture. To give a post its own picture, add <slug>.webp and <slug>-sm.webp to that folder
+# (and, if you like, an entry in _seo-campaign/blog-images.json with the "en" and "es" alt text).
+IMG_DIR = os.path.join(REPO, "assets", "images", "blog")
+try:
+    ALTS = json.load(open(os.path.join(SEO, "blog-images.json"), encoding="utf-8"))
+except Exception:
+    ALTS = {}
+FALLBACK_RULES = [
+    ("generic-military", ("military", "pcs", "veteran")),
+    ("generic-luxury", ("enclosed", "luxury", "exotic", "classic")),
+    ("generic-winter", ("winter", "snow", "christmas", "holiday", "thanksgiving")),
+    ("generic-dealer", ("dealer", "auction", "inventory", "wholesale", "fleet")),
+    ("generic-florida", ("florida", "snowbird", "miami", "orlando", "tampa")),
+    ("generic-desert", ("arizona", "texas", "california", "nevada", "mexico", "utah", "desert")),
+    ("generic-home", ("college", "student", "relocation", "gift", "online", "bought", "home", "move")),
+]
+
+
+def pic(slug):
+    if os.path.exists(os.path.join(IMG_DIR, slug + ".webp")):
+        return slug
+    for name, kws in FALLBACK_RULES:
+        if any(k in slug for k in kws):
+            return name
+    return "generic-highway"
+
+
+def cover(slug, lang, depth, title):
+    p, pre = pic(slug), "../" * depth
+    alt = html.escape((ALTS.get(slug, {}).get(lang) or title), quote=True)
+    return (f'<img class="post-cover" src="{pre}assets/images/blog/{p}.webp" srcset="{pre}assets/images/blog/{p}-sm.webp 600w, '
+            f'{pre}assets/images/blog/{p}.webp 1024w" sizes="(max-width: 780px) 100vw, 780px" alt="{alt}" width="1024" height="683" '
+            f'fetchpriority="high" decoding="async">\n')
+
+
+def card(slug, depth, inner):
+    return (f'<a class="card blog-card has-img" href="{slug}.html"><img class="blog-card-img" src="{"../" * depth}assets/images/blog/{pic(slug)}-sm.webp" '
+            f'alt="" width="600" height="400" loading="lazy" decoding="async"><div class="blog-card-body">{inner}</div></a>')
+
 tpl = open(os.path.join(REPO, "routes/california-to-new-york-car-shipping.html"), encoding="utf-8").read()
 deeper = lambda s: s.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
 SVG_TO_HEADER = deeper(tpl[tpl.index('<a href="#main" class="skip-link">'):tpl.index('<main id="main">')])
@@ -59,7 +102,8 @@ def alternates(en_url, es_url):
             f'<link rel="alternate" hreflang="x-default" href="{en_url}">')
 
 
-def head(title, desc, url, og_type, ld, alt):
+def head(title, desc, url, og_type, ld, alt, img=None):
+    og = f"{B}assets/images/blog/{img}.webp" if img else f"{B}assets/images/og-image.jpg"
     lds = "\n".join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=1)}\n</script>' for x in ld)
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -75,11 +119,11 @@ def head(title, desc, url, og_type, ld, alt):
 <meta property="og:locale" content="es_US">
 <meta property="og:title" content="{e(title)} | United Auto Transport">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{B}assets/images/og-image.jpg">
+<meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)} | United Auto Transport">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{B}assets/images/og-image.jpg">
+<meta name="twitter:image" content="{og}">
 {FONTS}
 {lds}
 </head>
@@ -129,7 +173,7 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/es/dia-*.md")):
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
          "inLanguage": "es", "datePublished": date.isoformat(), "mainEntityOfPage": url,
-         "image": B + "assets/images/og-image.jpg",
+         "image": B + "assets/images/blog/" + pic(slug) + ".webp",
          "author": {"@type": "Organization", "name": "United Auto Transport"},
          "publisher": {"@type": "Organization", "name": "United Auto Transport", "url": B}},
     ]
@@ -150,7 +194,7 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/es/dia-*.md")):
   </div>
 </section>
 """
-    page = head(title, desc, url, "article", ld, alternates(en_url, url)) + f"""<section class="hero-navy section-tight">
+    page = head(title, desc, url, "article", ld, alternates(en_url, url), img=pic(slug)) + f"""<section class="hero-navy section-tight">
   <div class="container" style="max-width:760px;">
     <a href="index.html" class="route-badge">Blog en español · {fecha(date)}</a>
     <h1 style="margin-top:16px;">{e(title)}</h1>
@@ -164,7 +208,7 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/es/dia-*.md")):
 
 <section class="section">
   <div class="container blog-prose" style="max-width:780px;">
-{md(main_md)}
+{cover(slug, "es", 2, title)}{md(main_md)}
   </div>
 </section>
 
@@ -183,7 +227,7 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/es/dia-*.md")):
 
 posts.sort(reverse=True)
 cards = "\n".join(
-    f'      <a class="card blog-card" href="{s}.html"><span class="blog-date">{fecha(d)}</span><h3>{e(t)}</h3><p>{e(ds)}</p></a>'
+    f'      {card(s, 2, f'<span class="blog-date">{fecha(d)}</span><h3>{e(t)}</h3><p>{e(ds)}</p>')}'
     for d, t, s, ds in posts)
 idx = head("Blog de envío de autos en español", "Guías de envío de autos, rutas, consejos para snowbirds y transporte para concesionarios, en español. Cotización gratis.",
            B + "es/blog/", "website", [], f'<link rel="alternate" hreflang="en" href="{B}blog/">\n<link rel="alternate" hreflang="es" href="{B}es/blog/">') + f"""<section class="hero-navy section-tight">
