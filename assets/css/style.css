@@ -676,3 +676,10 @@ html.uat-chat-open .uat-chat-launcher, html.uat-chat-open .uat-chat-nudge { disp
 .blog-card.has-img:hover .blog-card-img { transform: scale(1.04); }
 .blog-card-body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 26px; }
 @media (prefers-reduced-motion: reduce) { .blog-card-img { transition: none; } .blog-card.has-img:hover .blog-card-img { transform: none; } }
+
+/* ---------- Brand lockup: the U mark with UNITED over AUTO TRANSPORT (same look as the social preview image) ---------- */
+.brand { gap: 11px; line-height: 1; }
+.brand .logo-mark { width: 34px; height: 39px; flex: none; }
+.brand-name { display: flex; flex-direction: column; justify-content: center; font-size: 1.22em; }
+.bn1 { display: block; font-weight: 800; font-size: 1em; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; }
+.bn2 { display: block; font-weight: 800; font-size: 0.46em; letter-spacing: 0.235em; text-transform: uppercase; color: #E8871E; margin-top: 0.36em; line-height: 1; }
