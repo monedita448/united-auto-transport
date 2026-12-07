@@ -12,7 +12,7 @@
    Kept as its own small file so it can be reviewed, disabled, or removed without touching anything that
    captures a lead. The trucks and the flowing dashes are pure CSS animation (offset-path / dashoffset); the only
    JavaScript timer just switches which route is in the spotlight, and it stops while the map is scrolled out
-   of view or the tab is hidden. With "reduce motion" on, nothing moves: the first route stays highlighted.
+   of view or the tab is hidden. With "reduce motion" on, nothing moves: the trucks sit still on their routes and the spotlight only fades.
    ========================================================= */
 (function () {
   var svg = document.getElementById('heroMap');
@@ -160,17 +160,21 @@
       g.appendChild(pin(A[0], A[1], h * 0.9, 'a'));
       g.appendChild(pin(B[0], B[1], h, 'b'));
       svg.appendChild(g);
-      if (!reduced) {
-        var tr = hauler(truckPx / scale);
-        tr.style.offsetPath = "path('" + d + "')";
+      var tr = hauler(truckPx / scale);
+      tr.style.offsetPath = "path('" + d + "')";
+      if (reduced) {
+        // Motion reduced: the truck just sits on its route (no driving), at a different spot on each route.
+        tr.style.offsetDistance = (38 + idx * 9) + '%';
+        tr.style.opacity = '1';
+      } else {
         var len = 0;
         var probe = g.querySelector('.hero-route-line');
         if (probe && probe.getTotalLength) len = probe.getTotalLength();
-        var dur = 6 + (len || 700) / 190;                                 // longer routes take longer
+        var dur = (6 + (len || 700) / 190) * 1.35;                        // longer routes take longer
         tr.style.setProperty('--dur', dur.toFixed(1) + 's');
-        tr.style.setProperty('--delay', (-idx * 2.3).toFixed(1) + 's');
-        g.appendChild(tr);
+        tr.style.setProperty('--delay', (-idx * 3.1).toFixed(1) + 's');
       }
+      g.appendChild(tr);
     });
 
     // 4. city names for the route in the spotlight (hidden until selected), on top of everything
@@ -214,11 +218,10 @@
     }).observe(svg);
   }
 
-  // Move the spotlight to the next route every few seconds.
-  if (!reduced) {
-    setInterval(function () {
-      if (!visible || document.hidden) return;
-      spot((cur + 1) % ROUTES.length, true);
-    }, 5200);
-  }
+  // Move the spotlight to the next route every few seconds. With motion reduced this is only a soft fade
+  // (highlighted states and the card fade between routes); nothing slides or drives.
+  setInterval(function () {
+    if (!visible || document.hidden) return;
+    spot((cur + 1) % ROUTES.length, true);
+  }, reduced ? 8000 : 7000);
 })();

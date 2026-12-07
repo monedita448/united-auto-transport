@@ -521,7 +521,7 @@ section.section-tight[style*="background:var(--navy)"] { border-top: 1px solid v
 .hh-car { fill: #3F6FB0; }
 @supports not (offset-path: path('M0 0')) { .hero-hauler { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-route .hero-route-line { animation: heroMarch 1.2s linear infinite; }
+  .hero-route .hero-route-line { animation: heroMarch 1.7s linear infinite; }
   .hero-hauler { animation: heroDriveMove var(--dur, 9s) linear infinite, heroDriveFade var(--dur, 9s) linear infinite; animation-delay: var(--delay, 0s); }
 }
 @keyframes heroMarch { to { stroke-dashoffset: -17; } }
@@ -530,6 +530,7 @@ section.section-tight[style*="background:var(--navy)"] { border-top: 1px solid v
 @keyframes heroDriveFade { 0% { opacity: 0; } 5% { opacity: 1; } 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
 .hero-route-card { position: absolute; left: 0; right: 0; top: calc(100% + 8px); justify-content: center; z-index: 3; display: flex; align-items: center; gap: 6px; max-width: 100%; font-size: 0.8rem; font-weight: 700; line-height: 1; pointer-events: none; transition: opacity 0.26s ease, transform 0.26s ease; }
 .hero-route-card.swap { opacity: 0; transform: translateY(4px); }
+@media (prefers-reduced-motion: reduce) { .hero-route-card.swap { transform: none; } }
 .hrc-pill { padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
 .hrc-a { background: rgba(159, 193, 232, 0.16); border: 1px solid rgba(159, 193, 232, 0.45); color: #E8F1FB; }
 .hrc-b { background: #9FC1E8; border: 1px solid #9FC1E8; color: #081226; box-shadow: 0 6px 16px rgba(5, 11, 22, 0.4); }
