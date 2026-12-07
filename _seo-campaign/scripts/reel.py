@@ -56,10 +56,13 @@ def split_title(t):
     return t, ""
 
 
-LOGO = """<svg width="110" height="110" viewBox="0 0 32 32">
+LOGO = """<svg width="110" height="127" viewBox="0 0 32 37">
 <rect x="1" y="1" width="30" height="30" rx="7" fill="#0B2A4A" stroke="#E8871E" stroke-width="1.5"/>
-<path d="M11,8 L11,19 A6,6 0 0 0 23,19 L23,8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-<path d="M11,8 L11,19 A6,6 0 0 0 23,19 L23,8" fill="none" stroke="#E8871E" stroke-width="1" stroke-dasharray="2 1.5"/>
+<path d="M7.5,26 V11.6 Q7.5,9.3 9.8,9.3 H22.2 Q24.5,9.3 24.5,11.6 V26" fill="none" stroke="#FFFFFF" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M12.5,28.4 H19.9" fill="none" stroke="#FFFFFF" stroke-width="0.4"/>
+<rect x="7" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
+<rect x="21.8" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
+<path d="M10,21.3 V24.2 C10.2,28.8 13,32 16,32.8 C19,32 21.8,28.8 22,24.2 V21.3" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
 </svg>"""
 
 CSS = """*{margin:0;padding:0;box-sizing:border-box}

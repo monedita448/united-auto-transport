@@ -78,10 +78,13 @@ p.sub{{margin-top:26px;font-size:34px;line-height:1.3;color:#B6C2D6;font-weight:
 .road{{position:absolute;right:-60px;top:250px;width:420px;height:8px;background:repeating-linear-gradient(90deg,#E8871E 0 40px,transparent 40px 70px);opacity:.35;transform:rotate(-30deg)}}
 </style></head><body>
 <div class="road"></div>
-<div class="brand"><svg width="96" height="96" viewBox="0 0 32 32">
+<div class="brand"><svg width="96" height="111" viewBox="0 0 32 37">
 <rect x="1" y="1" width="30" height="30" rx="7" fill="#0B2A4A" stroke="#E8871E" stroke-width="1.5"/>
-<path d="M11,8 L11,19 A6,6 0 0 0 23,19 L23,8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-<path d="M11,8 L11,19 A6,6 0 0 0 23,19 L23,8" fill="none" stroke="#E8871E" stroke-width="1" stroke-dasharray="2 1.5"/>
+<path d="M7.5,26 V11.6 Q7.5,9.3 9.8,9.3 H22.2 Q24.5,9.3 24.5,11.6 V26" fill="none" stroke="#FFFFFF" stroke-width="0.4" stroke-linejoin="round"/>
+<path d="M12.5,28.4 H19.9" fill="none" stroke="#FFFFFF" stroke-width="0.4"/>
+<rect x="7" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
+<rect x="21.8" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
+<path d="M10,21.3 V24.2 C10.2,28.8 13,32 16,32.8 C19,32 21.8,28.8 22,24.2 V21.3" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
 </svg><div><b>UNITED</b><i>AUTO TRANSPORT</i></div></div>
 <span class="tag">{e(tag)}</span>
 <h1>{e(title)}</h1>
