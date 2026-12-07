@@ -223,5 +223,5 @@
   setInterval(function () {
     if (!visible || document.hidden) return;
     spot((cur + 1) % ROUTES.length, true);
-  }, reduced ? 8000 : 7000);
+  }, reduced ? 5000 : 3000);
 })();
