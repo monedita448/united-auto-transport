@@ -74,4 +74,4 @@ Yes. We can deliver door-to-door to your lot, a sister store or the buyer's addr
 
 ---
 
-**Buying at auction this December?** We're open every day through the holidays. Call (972) 833-2614 or [request a callback](https://www.united-autotransport.com/index.html#callback) to set up your dealer account.
+**Buying at auction this December? Join our dealer partners.** We're open every day through the holidays. Call (972) 833-2614 or [request a callback](https://www.united-autotransport.com/index.html#callback) to set up your dealer account.

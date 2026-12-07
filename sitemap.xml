@@ -378,6 +378,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.united-autotransport.com/blog/december-auction-transport-dealers.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.united-autotransport.com/es/blog/</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -565,6 +571,12 @@
   <url>
     <loc>https://www.united-autotransport.com/es/blog/door-to-door-vs-terminal-to-terminal.html</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.united-autotransport.com/es/blog/december-auction-transport-dealers.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
