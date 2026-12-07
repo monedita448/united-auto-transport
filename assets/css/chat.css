@@ -70,3 +70,30 @@
 html.uat-chat-open { overflow: hidden; }
 @media (min-width: 721px) { html.uat-chat-open { overflow: auto; } }
 @media print { .uat-chat { display: none; } }
+
+/* ---------- The quote / callback form inside a chat message ---------- */
+.uat-msg.uat-card { align-self: stretch; max-width: 100%; padding: 14px; }
+.uat-msg.uat-sent { color: var(--ink-soft); font-size: 0.82rem; border-style: dashed; }
+.uat-qf { display: grid; gap: 10px; color-scheme: dark; }
+.uat-qf-title { margin: 0; font-size: 1rem; font-weight: 800; }
+.uat-qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.uat-qf-field { min-width: 0; }
+.uat-qf label, .uat-qf legend { display: block; margin: 0 0 4px; padding: 0; font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); }
+.uat-qf input[type="text"], .uat-qf input[type="tel"], .uat-qf input[type="email"], .uat-qf input[type="date"] { width: 100%; padding: 10px 11px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 0.9rem; }
+.uat-qf input::placeholder { color: var(--ink-faint); }
+.uat-qf input:focus { outline: none; border-color: var(--orange); }
+.uat-qf .has-error input { border-color: #F0644F; }
+.uat-qf-seg { margin: 0; padding: 0; border: 0; min-width: 0; }
+.uat-seg { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+.uat-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.uat-seg label { margin: 0; padding: 8px 12px; border: 1.5px solid var(--border-strong); border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: var(--ink); cursor: pointer; }
+.uat-seg input:checked + label { border-color: var(--orange); background: rgba(232, 135, 30, 0.15); }
+.uat-seg input:focus-visible + label { outline: 2px solid #9FC1E8; outline-offset: 2px; }
+.uat-qf-trap { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.uat-qf-consent { display: flex; align-items: flex-start; gap: 8px; margin: 2px 0 0; font-size: 0.74rem; font-weight: 500; line-height: 1.4; color: var(--ink-soft); }
+.uat-qf-consent input { flex: none; width: 17px; height: 17px; margin-top: 1px; accent-color: var(--orange); }
+.uat-qf-consent a { color: inherit; text-decoration: underline; }
+.uat-qf-err { margin: 0; min-height: 1.1em; font-size: 0.78rem; font-weight: 600; color: #F0644F; }
+.uat-qf-submit { padding: 12px; border: 0; border-radius: 12px; background: var(--orange); color: var(--on-orange, #402400); font: inherit; font-weight: 800; cursor: pointer; }
+.uat-qf-submit:hover { filter: brightness(1.06); }
+.uat-qf-submit:disabled { opacity: 0.6; cursor: default; }

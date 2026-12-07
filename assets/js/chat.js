@@ -235,13 +235,13 @@
 
   function renderChips() {
     el.chips.textContent = '';
-    var anyUser = state.messages.some(function (m) { return m.role === 'user'; });
+    var anyUser = state.messages.length > 0;
     el.chips.hidden = anyUser;
     if (anyUser) return;
     CHIPS.forEach(function (c) {
       var b = h('button', 'uat-chip', c);
       b.type = 'button';
-      b.addEventListener('click', function () { submit(c); });
+      b.addEventListener('click', function () { if (c === 'Get a quote') showFormNow('quote'); else submit(c); });
       el.chips.appendChild(b);
     });
   }
@@ -250,8 +250,243 @@
     el.log.textContent = '';
     renderStatus();
     addBubble('assistant', GREETING);
-    state.messages.forEach(function (m) { addBubble(m.role, m.content); });
+    state.messages.forEach(function (m) {
+      if (m.kind === 'form') { if (m.done) addBubble('assistant', m.summary || 'Form sent.', 'uat-sent'); else addFormCard(m); }
+      else addBubble(m.role, m.content);
+    });
     renderChips();
+  }
+
+
+  /* ---------- the quote / callback form inside a chat message ---------- */
+  var VEHICLES = null, vehiclesPromise = null, formSeq = 0;
+
+  function loadVehicles() {
+    if (!vehiclesPromise) {
+      vehiclesPromise = fetch('/assets/data/vehicles.json')
+        .then(function (r) { if (!r.ok) throw new Error('vehicles'); return r.json(); })
+        .then(function (d) { VEHICLES = d; return d; })
+        .catch(function () { VEHICLES = { makes: [], models: {} }; return VEHICLES; });
+    }
+    return vehiclesPromise;
+  }
+
+  function hasOpenForm() {
+    return state.messages.some(function (m) { return m.kind === 'form' && !m.done; });
+  }
+
+  function showFormNow(variant) {
+    if (state.busy || hasOpenForm()) return;
+    var intro = variant === 'callback'
+      ? 'Happy to help. Fill in this short form and a specialist will call you back.'
+      : 'Happy to help! Fill in this short form and a specialist will get back to you with your real price.';
+    state.messages.push({ role: 'assistant', content: intro });
+    addBubble('assistant', intro);
+    var fm = { role: 'assistant', kind: 'form', variant: variant, content: '', done: false };
+    state.messages.push(fm);
+    renderChips();
+    addFormCard(fm);
+    saveStore();
+    track('chat_form_shown', { variant: variant });
+  }
+
+  function fld(id, label, attrs, extraCls) {
+    var wrap = h('div', 'uat-qf-field' + (extraCls ? ' ' + extraCls : ''));
+    var lab = h('label', '', label);
+    lab.setAttribute('for', id);
+    var inp = h('input');
+    inp.id = id;
+    Object.keys(attrs || {}).forEach(function (k) { inp.setAttribute(k, attrs[k]); });
+    wrap.appendChild(lab); wrap.appendChild(inp);
+    return { wrap: wrap, input: inp };
+  }
+
+  function seg(name, legend, options, def) {
+    var box = h('fieldset', 'uat-qf-seg');
+    box.appendChild(h('legend', '', legend));
+    var row = h('div', 'uat-seg');
+    options.forEach(function (o, i) {
+      var id = name + '-' + o[0];
+      var r = h('input'); r.type = 'radio'; r.name = name; r.id = id; r.value = o[0];
+      if (o[0] === def) r.checked = true;
+      var l = h('label', '', o[1]); l.setAttribute('for', id);
+      row.appendChild(r); row.appendChild(l);
+    });
+    box.appendChild(row);
+    return box;
+  }
+
+  function radioVal(form, name) {
+    var c = form.querySelector('input[name="' + name + '"]:checked');
+    return c ? c.value : '';
+  }
+
+  function findMake(v) {
+    v = String(v || '').trim().toLowerCase();
+    if (!v || !VEHICLES) return null;
+    for (var i = 0; i < VEHICLES.makes.length; i++) if (VEHICLES.makes[i].toLowerCase() === v) return VEHICLES.makes[i];
+    return null;
+  }
+
+  function addFormCard(fm) {
+    var n = ++formSeq;
+    var quote = fm.variant !== 'callback';
+    var wrap = h('div', 'uat-msg assistant uat-card');
+    var f = h('form', 'uat-qf');
+    f.noValidate = true;
+    f.setAttribute('autocomplete', 'off');
+    f.setAttribute('aria-label', quote ? 'Quote request form' : 'Callback request form');
+    f.appendChild(h('p', 'uat-qf-title', quote ? 'Get your quote' : 'Request a callback'));
+
+    var refs = {};
+    if (quote) {
+      var rowZip = h('div', 'uat-qf-row');
+      refs.o = fld('uqf-o-' + n, 'Pickup ZIP', { type: 'text', inputmode: 'numeric', maxlength: '5', placeholder: '07621', autocomplete: 'off' });
+      refs.d = fld('uqf-d-' + n, 'Delivery ZIP', { type: 'text', inputmode: 'numeric', maxlength: '5', placeholder: '33416', autocomplete: 'off' });
+      rowZip.appendChild(refs.o.wrap); rowZip.appendChild(refs.d.wrap);
+      f.appendChild(rowZip);
+
+      var rowVeh = h('div', 'uat-qf-row');
+      refs.y = fld('uqf-y-' + n, 'Year', { type: 'text', inputmode: 'numeric', maxlength: '4', placeholder: '2021', autocomplete: 'off' });
+      refs.m = fld('uqf-m-' + n, 'Make', { type: 'text', placeholder: 'Toyota', autocomplete: 'off', list: 'uqf-dlm-' + n });
+      rowVeh.appendChild(refs.y.wrap); rowVeh.appendChild(refs.m.wrap);
+      f.appendChild(rowVeh);
+      refs.mo = fld('uqf-mo-' + n, 'Model', { type: 'text', placeholder: 'Tundra', autocomplete: 'off', list: 'uqf-dlo-' + n });
+      f.appendChild(refs.mo.wrap);
+      var dlm = h('datalist'); dlm.id = 'uqf-dlm-' + n;
+      var dlo = h('datalist'); dlo.id = 'uqf-dlo-' + n;
+      f.appendChild(dlm); f.appendChild(dlo);
+      loadVehicles().then(function (d) {
+        d.makes.forEach(function (mk) { var o = h('option'); o.value = mk; dlm.appendChild(o); });
+      });
+      var fillModels = function () {
+        dlo.textContent = '';
+        var mk = findMake(refs.m.input.value);
+        if (mk && VEHICLES.models[mk]) VEHICLES.models[mk].forEach(function (md) { var o = h('option'); o.value = md; dlo.appendChild(o); });
+      };
+      refs.m.input.addEventListener('input', fillModels);
+      refs.m.input.addEventListener('change', fillModels);
+      refs.m.input.addEventListener('focus', function () { loadVehicles().then(fillModels); });
+      refs.mo.input.addEventListener('focus', function () { loadVehicles().then(fillModels); });
+
+      f.appendChild(seg('run' + n, 'Does it run?', [['yes', 'Yes, it runs'], ['no', 'No, it does not run']], 'yes'));
+      f.appendChild(seg('tr' + n, 'Transport', [['open', 'Open'], ['enclosed', 'Enclosed'], ['not_sure', 'Not sure']], 'not_sure'));
+      refs.dt = fld('uqf-dt-' + n, 'Preferred pickup date (optional)', { type: 'date' });
+      f.appendChild(refs.dt.wrap);
+    }
+
+    var rowC = h('div', 'uat-qf-row');
+    refs.n = fld('uqf-n-' + n, 'Your name', { type: 'text', placeholder: 'Jane Doe', autocomplete: 'name' });
+    refs.p = fld('uqf-p-' + n, 'Phone', { type: 'tel', inputmode: 'tel', placeholder: '(972) 555-0100', autocomplete: 'tel' });
+    rowC.appendChild(refs.n.wrap); rowC.appendChild(refs.p.wrap);
+    f.appendChild(rowC);
+    refs.e = fld('uqf-e-' + n, 'Email (optional)', { type: 'email', placeholder: 'jane@email.com', autocomplete: 'email' });
+    f.appendChild(refs.e.wrap);
+
+    var trap = fld('uqf-t-' + n, 'Leave this field empty', { type: 'text', tabindex: '-1', autocomplete: 'off', name: 'uat_trap_field' }, 'uat-qf-trap');
+    trap.wrap.setAttribute('aria-hidden', 'true');
+    f.appendChild(trap.wrap);
+
+    var consent = h('label', 'uat-qf-consent');
+    var cb = h('input'); cb.type = 'checkbox'; cb.id = 'uqf-c-' + n;
+    var ct = h('span');
+    ct.appendChild(document.createTextNode('I agree that United Auto Transport may call or text me at this number about my shipping request. Message and data rates may apply. Reply STOP to opt out. See our '));
+    var t1 = h('a', '', 'Terms'); t1.href = '/legal/terms.html'; t1.target = '_blank'; t1.rel = 'noopener';
+    var p1 = h('a', '', 'Privacy Policy'); p1.href = '/legal/privacy.html'; p1.target = '_blank'; p1.rel = 'noopener';
+    ct.appendChild(t1); ct.appendChild(document.createTextNode(' and ')); ct.appendChild(p1); ct.appendChild(document.createTextNode('.'));
+    consent.appendChild(cb); consent.appendChild(ct);
+    f.appendChild(consent);
+
+    var err = h('p', 'uat-qf-err');
+    err.setAttribute('aria-live', 'polite');
+    f.appendChild(err);
+    var btn = h('button', 'uat-qf-submit', quote ? 'Send to a specialist' : 'Request my callback');
+    btn.type = 'submit';
+    f.appendChild(btn);
+    wrap.appendChild(f);
+    el.log.appendChild(wrap);
+    el.log.scrollTop = Math.max(0, wrap.offsetTop - 10);
+
+    function mark(ref, on) { var w = ref && ref.wrap; if (w) w.classList.toggle('has-error', !!on); }
+    function fail(ref, msg) {
+      Object.keys(refs).forEach(function (k) { mark(refs[k], false); });
+      if (ref) { mark(ref, true); ref.input.focus(); }
+      err.textContent = msg;
+    }
+
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (state.busy || btn.disabled) return;
+      err.textContent = '';
+      var year = quote ? refs.y.input.value.trim() : '';
+      var phoneDigits = refs.p.input.value.replace(/\D/g, '');
+      if (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1') phoneDigits = phoneDigits.slice(1);
+      if (quote) {
+        if (!/^\d{5}$/.test(refs.o.input.value.trim())) return fail(refs.o, 'Please enter the 5-digit pickup ZIP code.');
+        if (!/^\d{5}$/.test(refs.d.input.value.trim())) return fail(refs.d, 'Please enter the 5-digit delivery ZIP code.');
+        var yn = parseInt(year, 10);
+        if (!/^\d{4}$/.test(year) || yn < 1900 || yn > new Date().getFullYear() + 1) return fail(refs.y, 'Please enter the vehicle year, like 2021.');
+        if (!refs.m.input.value.trim()) return fail(refs.m, 'Please enter the vehicle make.');
+        if (!refs.mo.input.value.trim()) return fail(refs.mo, 'Please enter the vehicle model.');
+      }
+      if (!refs.n.input.value.trim()) return fail(refs.n, 'Please enter your name.');
+      if (phoneDigits.length !== 10) return fail(refs.p, 'Please enter a 10-digit US phone number.');
+      if (!cb.checked) { fail(null, 'Please tick the box so we may contact you.'); cb.focus(); return; }
+
+      var lead = {
+        variant: fm.variant, name: refs.n.input.value.trim(), phone: phoneDigits, email: refs.e.input.value.trim(), consent: true,
+        trap: trap.input.value
+      };
+      var summary = 'Sent: ';
+      var forAI = 'I just sent the ' + (quote ? 'quote' : 'callback') + ' form. ';
+      if (quote) {
+        lead.origin_zip = refs.o.input.value.trim(); lead.destination_zip = refs.d.input.value.trim();
+        lead.vehicle_year = year; lead.vehicle_make = refs.m.input.value.trim(); lead.vehicle_model = refs.mo.input.value.trim();
+        lead.running = radioVal(f, 'run' + n); lead.transport = radioVal(f, 'tr' + n); lead.ship_date = refs.dt.input.value;
+        var runTxt = lead.running === 'no' ? 'does not run' : 'runs';
+        var trTxt = lead.transport === 'open' ? 'open transport' : (lead.transport === 'enclosed' ? 'enclosed transport' : 'transport type not decided');
+        var veh = (year + ' ' + lead.vehicle_make + ' ' + lead.vehicle_model).replace(/\s+/g, ' ').trim();
+        summary += lead.origin_zip + ' to ' + lead.destination_zip + ', ' + veh + ', ' + runTxt + ', ' + trTxt + '.';
+        forAI += 'Pickup ZIP ' + lead.origin_zip + ', delivery ZIP ' + lead.destination_zip + ', ' + veh + ', ' + runTxt + ', ' + trTxt + '. My contact details went to the team.';
+      } else {
+        summary += 'callback request.';
+        forAI += 'My contact details went to the team.';
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, REQUEST_TIMEOUT_MS) : null;
+      var payload = { action: 'lead', sid: state.sid, page: window.location.href.split('#')[0].slice(0, 280), lead: lead };
+      fetch(CFG.chatUrl, { method: 'POST', body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.text(); })
+        .then(function (body) {
+          if (timer) clearTimeout(timer);
+          var data; try { data = JSON.parse(body); } catch (x) { data = null; }
+          if (data && data.ok && data.reply) {
+            fm.done = true; fm.summary = summary;
+            wrap.parentNode.replaceChild(h('div', 'uat-msg assistant uat-sent', summary), wrap);
+            state.messages.push({ role: 'user', content: forAI });
+            state.messages.push({ role: 'assistant', content: data.reply });
+            addBubble('assistant', data.reply);
+            if (data.leadSubmitted && !state.leadTracked) { state.leadTracked = true; track('lead_captured', { form_type: 'chat_form' }); }
+            saveStore();
+            focusInput();
+          } else {
+            btn.disabled = false; btn.textContent = quote ? 'Send to a specialist' : 'Request my callback';
+            var map = { name: refs.n, phone: refs.p, origin_zip: refs.o, destination_zip: refs.d, vehicle_year: refs.y, vehicle_make: refs.m, vehicle_model: refs.mo };
+            fail(data && data.field ? map[data.field] : null, (data && data.reply) || ('Sorry, that did not go through. Please call ' + PHONE_DISPLAY + '.'));
+          }
+        })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          btn.disabled = false; btn.textContent = quote ? 'Send to a specialist' : 'Request my callback';
+          fail(null, 'Sorry, that did not go through. Please check your connection or call ' + PHONE_DISPLAY + '.');
+        });
+    });
+
+    if (!window.matchMedia || !window.matchMedia('(pointer: coarse)').matches) { var first = quote ? refs.o.input : refs.n.input; setTimeout(function () { first.focus(); }, 60); }
+    return wrap;
   }
 
   /* ---------- talking to the assistant ---------- */
@@ -292,7 +527,7 @@
     var payload = {
       sid: state.sid,
       page: window.location.href.split('#')[0].slice(0, 280),
-      messages: state.messages.filter(function (m) { return !m.err; }).slice(-MAX_HISTORY).map(function (m) { return { role: m.role, content: m.content }; })
+      messages: state.messages.filter(function (m) { return !m.err && m.kind !== 'form'; }).slice(-MAX_HISTORY).map(function (m) { return { role: m.role, content: m.content }; })
     };
 
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -309,6 +544,11 @@
           if (data.ok) {
             state.messages.push({ role: 'assistant', content: data.reply });
             addBubble('assistant', data.reply);
+            if ((data.form === 'quote' || data.form === 'callback') && !state.leadTracked && !hasOpenForm()) {
+              var fm = { role: 'assistant', kind: 'form', variant: data.form, content: '', done: false };
+              state.messages.push(fm);
+              addFormCard(fm);
+            }
             saveStore();
             if (data.leadSubmitted && !state.leadTracked) {
               state.leadTracked = true;
