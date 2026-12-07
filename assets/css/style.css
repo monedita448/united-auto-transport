@@ -498,6 +498,54 @@ section.section-tight[style*="background:var(--navy)"] { border-top: 1px solid v
 .hero-car .hero-car-glass, .hero-car.b .hero-car-glass { fill: #081226; opacity: 0.55; }
 .hero-map-paused * { animation-play-state: paused !important; }
 
+/* ---------- Hero map, part 2: highlighted states, flowing route lines, pins, car-hauler trucks, route card ----------
+   Drawn by hero-map.js. Same ice blue as the rest of the map (orange stays reserved for conversion actions). ---------- */
+.hero-state { fill: rgba(159, 193, 232, 0.09); stroke: rgba(159, 193, 232, 0.38); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: fill 0.7s ease, stroke 0.7s ease, filter 0.7s ease; }
+.hero-state.on { fill: rgba(159, 193, 232, 0.34); stroke: #CFE2F7; stroke-width: 1.6px; filter: drop-shadow(0 0 7px rgba(159, 193, 232, 0.55)); }
+.hero-state.on.to { fill: rgba(207, 226, 247, 0.46); }
+.hero-route .hero-route-line { stroke-width: 1.8px; stroke-dasharray: 8 9; stroke-linecap: round; opacity: 0.38; transition: opacity 0.6s ease, stroke-width 0.6s ease; }
+.hero-route .hero-route-glow { opacity: 0; transition: opacity 0.6s ease; }
+.hero-route.on .hero-route-line { stroke-width: 2.8px; opacity: 1; stroke: #DCEBFB; }
+.hero-route.on .hero-route-glow { opacity: 0.22; }
+.hero-route:not(.on) .hero-ping { visibility: hidden; }
+.hero-pin { fill: #9FC1E8; stroke: #081226; stroke-width: 0.06; opacity: 0.55; transition: opacity 0.6s ease; }
+.hero-pin.b { fill: #DCEBFB; }
+.hero-pin-hole { fill: #081226; }
+.hero-route.on .hero-pin { opacity: 1; }
+.hero-city-label { opacity: 0; transition: opacity 0.5s ease; font-weight: 700; }
+.hero-city-label.on { opacity: 1; fill: #fff; }
+.hero-hauler { offset-rotate: auto; offset-distance: 0%; opacity: 0; filter: drop-shadow(0 0 4px rgba(159, 193, 232, 0.85)); }
+.hero-hauler-halo { fill: rgba(159, 193, 232, 0.17); }
+.hh-bed { fill: #F5F7FA; }
+.hh-cab { fill: #9FC1E8; }
+.hh-car { fill: #3F6FB0; }
+@supports not (offset-path: path('M0 0')) { .hero-hauler { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-route .hero-route-line { animation: heroMarch 1.2s linear infinite; }
+  .hero-hauler { animation: heroDriveMove var(--dur, 9s) linear infinite, heroDriveFade var(--dur, 9s) linear infinite; animation-delay: var(--delay, 0s); }
+}
+@keyframes heroMarch { to { stroke-dashoffset: -17; } }
+/* drive pickup -> delivery with a gentle start and stop, wait out of sight, start again */
+@keyframes heroDriveMove { 0% { offset-distance: 0%; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); } 88% { offset-distance: 100%; } 100% { offset-distance: 100%; } }
+@keyframes heroDriveFade { 0% { opacity: 0; } 5% { opacity: 1; } 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
+.hero-route-card { position: absolute; left: 0; right: 0; top: calc(100% + 8px); justify-content: center; z-index: 3; display: flex; align-items: center; gap: 6px; max-width: 100%; font-size: 0.8rem; font-weight: 700; line-height: 1; pointer-events: none; transition: opacity 0.26s ease, transform 0.26s ease; }
+.hero-route-card.swap { opacity: 0; transform: translateY(4px); }
+.hrc-pill { padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
+.hrc-a { background: rgba(159, 193, 232, 0.16); border: 1px solid rgba(159, 193, 232, 0.45); color: #E8F1FB; }
+.hrc-b { background: #9FC1E8; border: 1px solid #9FC1E8; color: #081226; box-shadow: 0 6px 16px rgba(5, 11, 22, 0.4); }
+.hrc-link { display: flex; align-items: center; gap: 5px; }
+.hrc-link i { width: 16px; border-top: 2px dashed rgba(159, 193, 232, 0.7); }
+.hrc-link em { font-style: normal; font-size: 0.74rem; padding: 5px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #fff; white-space: nowrap; }
+.hrc-short { display: none; }
+@media (max-width: 1059px) { .hero-home .hero-map-wrap { margin-bottom: 54px; } }
+@media (max-width: 720px) {
+  .hero-route-card { top: calc(100% + 6px); font-size: 0.72rem; }
+  .hrc-pill { padding: 6px 9px; }
+  .hrc-full { display: none; }
+  .hrc-short { display: inline; }
+  .hrc-link i { width: 10px; }
+}
+
 /* ---------- Chat launcher (the chat window itself is chat.css, loaded on first click) ---------- */
 .uat-chat-launcher { position: fixed; right: 20px; bottom: 22px; z-index: 250; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 16px; border-radius: 26px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-lift); }
 .uat-chat-launcher svg { color: #9FC1E8; }
