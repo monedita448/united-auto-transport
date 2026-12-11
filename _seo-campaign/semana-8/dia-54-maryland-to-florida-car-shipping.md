@@ -19,7 +19,7 @@ Maryland to Florida is one of the steady winter lanes on the East Coast. Retiree
 - **Less wear on your car.** Shipping saves the miles, tolls, gas and hotel nights of a long drive.
 - **Two drivers, two cars.** If you're bringing a second car, one can ride on a carrier while you drive or fly.
 
-Shipping from farther south? See our [Virginia to Florida car shipping guide](https://www.united-autotransport.com/blog/virginia-to-florida-car-shipping).
+Shipping from farther south? See our [Virginia to Florida car shipping guide](https://www.united-autotransport.com/blog/virginia-to-florida-car-shipping.html).
 
 ## Typical transit time
 
@@ -60,7 +60,7 @@ Maryland is home to many service members, from Fort Meade to the Naval Academy a
 3. Prepare the car: wash it, take dated photos, leave about a quarter tank and remove personal items and toll tags.
 4. At pickup, inspect the car with the driver and sign the BOL. Do the same at delivery before you sign.
 
-We're open every day through the holidays. For the full season, see our [snowbird car shipping guide](https://www.united-autotransport.com/blog/snowbird-car-shipping-guide).
+We're open every day through the holidays. For the full season, see our [snowbird car shipping guide](https://www.united-autotransport.com/blog/snowbird-car-shipping-guide.html).
 
 ## FAQ
 
