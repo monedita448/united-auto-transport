@@ -1,0 +1,56 @@
+# United Auto Transport
+
+> United Auto Transport is a licensed property broker for nationwide car shipping in the United States. It does not haul vehicles itself: it connects customers with independently licensed and insured, FMCSA-verified motor carriers for open and enclosed vehicle transport, door-to-door, in all 50 states, and handles carrier vetting, dispatch, paperwork and support. Specialists answer by phone at (972) 833-2614, Monday to Saturday, 7am to 8pm Central Time, or call back after a callback request on the website.
+
+Key facts:
+
+- Role: auto transport broker (not a carrier). The assigned carrier physically transports the vehicle.
+- Carrier vetting before assignment: active DOT and MC authority checked in the FMCSA database, a current certificate of insurance from the carrier's underwriter, and safety and performance history.
+- Pickup and delivery: door-to-door at no extra cost, as close to the address as the truck can safely get, or at a nearby meeting spot. Terminal-to-terminal is not the default.
+- Inspection: the vehicle's condition is recorded on the Bill of Lading (BOL) at pickup and checked again at delivery. Damage must be noted on the delivery BOL; claims go to the carrier's insurance with the broker's help.
+- Typical open-carrier price estimates (standard running sedan, 2026, from the cost guide): about $650 for short trips, $900 to $1,100 for about 1,000 miles, $1,450 to $2,450 cross-country. Enclosed usually costs about 40% to 150% more. Prices change with season, demand, fuel and truck availability; a current quote is needed for a real price.
+- Who it serves: individuals moving or relocating, snowbirds shipping cars to Florida, Arizona and Texas for the winter, military members with PCS orders, people who bought a car online or out of state, students, corporate relocations, and car dealers (auctions, dealer trades, out-of-state buyer delivery).
+- Get a quote: call (972) 833-2614, request a callback at https://www.united-autotransport.com/, or use the quote calculator at https://www.united-autotransport.com/get-a-quote.html.
+
+## Services
+
+- [Open auto transport](https://www.united-autotransport.com/services/open-auto-transport.html): the most common and cost-effective option for everyday cars, SUVs and trucks, cross-country or state to state.
+- [Enclosed auto transport](https://www.united-autotransport.com/services/enclosed-auto-transport.html): fully covered trailers for luxury, exotic, classic and high-value vehicles.
+- [Door-to-door car shipping](https://www.united-autotransport.com/services/door-to-door-auto-transport.html): pickup and delivery as close to your door as a truck can safely get, at no extra cost.
+- [Expedited car shipping](https://www.united-autotransport.com/services/expedited-car-shipping.html): priority dispatch and shorter pickup windows, at a higher price than standard.
+- [Inoperable vehicle shipping](https://www.united-autotransport.com/services/inoperable-vehicle-shipping.html): winch-equipped carriers for vehicles that don't start or run, with a winch fee on top of the regular rate.
+- [Motorcycle shipping](https://www.united-autotransport.com/services/motorcycle-shipping.html): nationwide motorcycle transport on enclosed carriers, door to door.
+- [Dealer auto transport](https://www.united-autotransport.com/dealers/): auction pickups, dealer trades and delivery to out-of-state buyers, with volume pricing.
+
+## How it works, pricing and trust
+
+- [How car shipping works](https://www.united-autotransport.com/how-it-works.html): the three steps, from quote to carrier assignment to tracked delivery.
+- [Car shipping cost](https://www.united-autotransport.com/car-shipping-cost.html): typical 2026 prices by distance and by popular route, open vs. enclosed.
+- [Carrier standards](https://www.united-autotransport.com/carrier-standards.html): how carriers are vetted, the broker's role, BOL inspection and what happens if damage occurs.
+- [Get a quote](https://www.united-autotransport.com/get-a-quote.html): quote calculator, or call or request a callback.
+
+## Routes and guides
+
+- [Car shipping routes](https://www.united-autotransport.com/routes/index.html): popular U.S. lanes and transit times.
+- [California to New York car shipping](https://www.united-autotransport.com/routes/california-to-new-york-car-shipping.html): coast-to-coast route, typically 7 to 10 days in transit.
+- [Snowbird car shipping guide](https://www.united-autotransport.com/blog/snowbird-car-shipping-guide.html): shipping a car south for the winter and back in the spring.
+- [PCS military car shipping](https://www.united-autotransport.com/blog/pcs-military-car-shipping.html): moving a vehicle between duty stations in the U.S.
+- [Open vs. enclosed car transport](https://www.united-autotransport.com/blog/open-vs-enclosed-car-transport.html): how to choose.
+- [Door-to-door vs. terminal-to-terminal](https://www.united-autotransport.com/blog/door-to-door-vs-terminal-to-terminal.html): the difference and when each makes sense.
+- [Bill of Lading for car shipping](https://www.united-autotransport.com/blog/bill-of-lading-car-shipping.html): what the BOL is and what to check at pickup and delivery.
+- [Car shipping insurance explained](https://www.united-autotransport.com/blog/car-shipping-insurance-explained.html): what carrier cargo insurance covers and excludes.
+- [How to prepare your car for transport](https://www.united-autotransport.com/blog/how-to-prepare-car-for-transport.html): a pre-pickup checklist.
+- [Ship a car you bought online out of state](https://www.united-autotransport.com/blog/ship-car-bought-online-out-of-state.html): getting an online or out-of-state purchase delivered.
+- [Corporate relocation car shipping](https://www.united-autotransport.com/blog/corporate-relocation-car-shipping.html): shipping a car for a job move.
+- [Ship a car to college](https://www.united-autotransport.com/blog/ship-car-to-college.html): for students and parents.
+- [Car shipping blog](https://www.united-autotransport.com/blog/): all guides, including state-to-Florida snowbird routes.
+
+## En español
+
+- [Blog en español](https://www.united-autotransport.com/es/blog/): guías de envío de autos puerta a puerta, rutas para snowbirds, transporte abierto o cerrado y transporte para concesionarios.
+
+## Optional
+
+- [Sitemap](https://www.united-autotransport.com/sitemap.xml): every public page.
+- [Carrier liability and insurance terms](https://www.united-autotransport.com/legal/carrier-liability.html)
+- [Terms](https://www.united-autotransport.com/legal/terms.html) and [Privacy policy](https://www.united-autotransport.com/legal/privacy.html)
