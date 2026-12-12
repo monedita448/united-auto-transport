@@ -29,7 +29,7 @@ December is a strong month for luxury and exotic sales. Buyers shop online from 
 - **Classic and collector cars**
 - **Any unit where a spotless arrival matters** to the sale
 
-Our guide to [enclosed transport for luxury and exotic dealers](https://www.united-autotransport.com/blog/enclosed-transport-luxury-exotic-dealers) covers the basics.
+Our guide to [enclosed transport for luxury and exotic dealers](https://www.united-autotransport.com/blog/enclosed-transport-luxury-exotic-dealers.html) covers the basics.
 
 ## Timing a holiday delivery
 
@@ -41,7 +41,7 @@ Our guide to [enclosed transport for luxury and exotic dealers](https://www.unit
 
 ## Delivering to the buyer: door-to-door and surprise gifts
 
-We deliver door-to-door to the buyer's home or office. If the car is a surprise gift, tell us who will meet the driver and where, so the surprise isn't spoiled. If the buyer's street is too tight for a large truck, the driver will arrange a nearby open spot. For more on selling across state lines, see our guide to [dealer home delivery for out-of-state buyers](https://www.united-autotransport.com/blog/dealer-home-delivery-out-of-state-buyers).
+We deliver door-to-door to the buyer's home or office. If the car is a surprise gift, tell us who will meet the driver and where, so the surprise isn't spoiled. If the buyer's street is too tight for a large truck, the driver will arrange a nearby open spot. For more on selling across state lines, see our guide to [dealer home delivery for out-of-state buyers](https://www.united-autotransport.com/blog/dealer-home-delivery-out-of-state-buyers.html).
 
 ## Inspection and the Bill of Lading
 

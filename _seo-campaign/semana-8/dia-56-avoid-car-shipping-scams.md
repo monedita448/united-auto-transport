@@ -48,7 +48,7 @@ A **carrier** owns the trucks and moves the car. A **broker** arranges the shipm
 - **A Bill of Lading (BOL) at pickup**, where the driver notes the car's condition and you both sign. Keep your copy.
 - **The same BOL at delivery**, where you check the car and note anything new before signing.
 
-Our guide to the [Bill of Lading](https://www.united-autotransport.com/blog/bill-of-lading-car-shipping) explains what it should include. For coverage questions, see [car shipping insurance explained](https://www.united-autotransport.com/blog/car-shipping-insurance-explained).
+Our guide to the [Bill of Lading](https://www.united-autotransport.com/blog/bill-of-lading-car-shipping.html) explains what it should include. For coverage questions, see [car shipping insurance explained](https://www.united-autotransport.com/blog/car-shipping-insurance-explained.html).
 
 ## Questions to ask before you book
 
@@ -57,7 +57,7 @@ Our guide to the [Bill of Lading](https://www.united-autotransport.com/blog/bill
 - What's included in the quote, and can the price change before pickup?
 - When and how do I pay, and to whom?
 - Will I get a Bill of Lading at pickup and delivery?
-- Is this [door-to-door or terminal-to-terminal](https://www.united-autotransport.com/blog/door-to-door-vs-terminal-to-terminal) service?
+- Is this [door-to-door or terminal-to-terminal](https://www.united-autotransport.com/blog/door-to-door-vs-terminal-to-terminal.html) service?
 
 ## FAQ
 
