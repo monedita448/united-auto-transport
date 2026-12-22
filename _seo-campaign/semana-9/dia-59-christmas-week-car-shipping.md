@@ -2,7 +2,7 @@
 day: 59 (Wed, Dec 16, 2026)
 title: "Christmas Week Car Shipping: Pickup and Delivery Tips"
 slug: /blog/christmas-week-car-shipping
-meta_description: "Shipping a car during Christmas week? How pickups and deliveries work December 21 to 24, who can meet the driver, winter weather, gated communities and how to keep the plan on track. Free quote."
+meta_description: "Shipping a car during Christmas week? How pickups and deliveries work during the holiday break, who can meet the driver, winter weather, gated communities and how to keep the plan on track. Free quote."
 primary_keyword: christmas week car shipping
 secondary_keywords: car pickup and delivery christmas week, receiving a shipped car before christmas, holiday car delivery tips
 internal_links: /blog/last-minute-car-shipping-before-christmas, /blog/christmas-car-shipping-cutoffs, /blog/ship-car-as-christmas-gift, /get-a-quote.html
