@@ -30,6 +30,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.united-autotransport.com/services/car-shipping-insurance.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.united-autotransport.com/routes/california-to-new-york-car-shipping.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
