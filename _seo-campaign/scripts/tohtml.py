@@ -29,11 +29,11 @@ footer{background:var(--soft);color:var(--muted);font-size:.85rem;padding:20px 1
 .post-list a{font-weight:700;font-size:1.1rem;text-decoration:none}
 </style>"""
 HEADER=f"""<!-- REEMPLAZAR por el header/nav real del sitio -->
-<header class="site-bar"><a href="{B}index.html">United Auto Transport</a>
+<header class="site-bar"><a href="{B}index.html">United-Auto Transport</a>
 <span><a class="btn" href="{B}get-a-quote.html">Get a free quote</a></span></header>"""
 FOOTER=f"""<!-- REEMPLAZAR por el footer real del sitio -->
-<footer>United Auto Transport is a licensed property broker connecting customers with FMCSA-verified, independently licensed and insured motor carriers.<br>
-© 2026 United Auto Transport · <a href="{B}legal/terms.html">Terms</a> · <a href="{B}legal/privacy.html">Privacy</a></footer>"""
+<footer>United-Auto Transport is a licensed property broker connecting customers with FMCSA-verified, independently licensed and insured motor carriers.<br>
+© 2026 United-Auto Transport · <a href="{B}legal/terms.html">Terms</a> · <a href="{B}legal/privacy.html">Privacy</a></footer>"""
 
 def parse(path):
     t=open(path,encoding="utf-8").read()
@@ -72,9 +72,9 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/dia-*.md")):
     cta_html=re.sub(r'<a href="([^"]+#callback)">',r'<a class="btn alt" href="\1">',cta_html)
     title=meta["title"]; desc=meta["meta_description"]
     ld=[{"@context":"https://schema.org","@type":"BlogPosting","headline":title,"description":desc,
-         "datePublished":date.isoformat(),"mainEntityOfPage":url,"image":B+"assets/images/og-image.jpg",
-         "author":{"@type":"Organization","name":"United Auto Transport"},
-         "publisher":{"@type":"Organization","name":"United Auto Transport","url":B}}]
+         "datePublished":date.isoformat(),"mainEntityOfPage":url,"image":B+"assets/images/og-image-v2.jpg",
+         "author":{"@type":"Organization","name":"United-Auto Transport"},
+         "publisher":{"@type":"Organization","name":"United-Auto Transport","url":B}}]
     fq=faqs(body)
     if fq: ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":fq})
     e=html.escape
@@ -83,18 +83,18 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/dia-*.md")):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | United Auto Transport</title>
+<title>{e(title)} | United-Auto Transport</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{B}assets/images/og-image.jpg">
+<meta property="og:image" content="{B}assets/images/og-image-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{B}assets/images/og-image.jpg">
+<meta name="twitter:image" content="{B}assets/images/og-image-v2.jpg">
 <meta property="article:published_time" content="{date.isoformat()}">
 {''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' + chr(10) for x in ld)}{CSS}
 </head>
@@ -126,8 +126,8 @@ idx=f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Shipping Blog: Guides, Routes & Dealer Tips | United Auto Transport</title>
-<meta name="description" content="Car shipping guides, route timelines, snowbird tips and dealer transport advice from United Auto Transport. Get a free quote anytime.">
+<title>Car Shipping Blog: Guides, Routes & Dealer Tips | United-Auto Transport</title>
+<meta name="description" content="Car shipping guides, route timelines, snowbird tips and dealer transport advice from United-Auto Transport. Get a free quote anytime.">
 <link rel="canonical" href="{B}blog/index.html">
 {CSS}
 </head>
@@ -135,7 +135,7 @@ idx=f"""<!DOCTYPE html>
 {HEADER}
 <main id="main"><article>
 <h1>Car Shipping Blog</h1>
-<p>Route guides, snowbird tips and dealer transport advice from the United Auto Transport team.</p>
+<p>Route guides, snowbird tips and dealer transport advice from the United-Auto Transport team.</p>
 <!-- Lista solo los posts publicados hasta la fecha. Se regenera cada día. -->
 <ul class="post-list">
 {items}

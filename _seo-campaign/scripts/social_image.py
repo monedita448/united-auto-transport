@@ -85,7 +85,7 @@ p.sub{{margin-top:26px;font-size:34px;line-height:1.3;color:#B6C2D6;font-weight:
 <rect x="7" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
 <rect x="21.8" y="11.2" width="3.2" height="8.7" fill="#FFFFFF"/>
 <path d="M10,21.3 V24.2 C10.2,28.8 13,32 16,32.8 C19,32 21.8,28.8 22,24.2 V21.3" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
-</svg><div><b>UNITED</b><i>AUTO TRANSPORT</i></div></div>
+</svg><div><b>UNITED-</b><i>AUTO TRANSPORT</i></div></div>
 <span class="tag">{e(tag)}</span>
 <h1>{e(title)}</h1>
 {f'<p class="sub">{e(sub)}</p>' if sub else ''}

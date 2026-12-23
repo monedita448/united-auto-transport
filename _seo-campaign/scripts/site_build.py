@@ -91,7 +91,7 @@ def md(s):
 
 
 def head(title, desc, url, og_type, ld, img=None):
-    og = f"{B}assets/images/blog/{img}.webp" if img else f"{B}assets/images/og-image.jpg"
+    og = f"{B}assets/images/blog/{img}.webp" if img else f"{B}assets/images/og-image-v2.jpg"
     og_w, og_h = (1024, 683) if img else (1200, 630)
     lds = "\n".join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=1)}\n</script>' for x in ld)
     return f"""<!DOCTYPE html>
@@ -99,18 +99,18 @@ def head(title, desc, url, og_type, ld, img=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | United Auto Transport</title>
+<title>{e(title)} | United-Auto Transport</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
-<meta property="og:title" content="{e(title)} | United Auto Transport">
+<meta property="og:title" content="{e(title)} | United-Auto Transport">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="{og_w}">
 <meta property="og:image:height" content="{og_h}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)} | United Auto Transport">
+<meta name="twitter:title" content="{e(title)} | United-Auto Transport">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og}">
 {FONTS}
@@ -159,8 +159,8 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/dia-*.md")):
             {"@type": "ListItem", "position": 3, "name": title}]},
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
          "datePublished": date.isoformat(), "mainEntityOfPage": url, "image": B + "assets/images/blog/" + pic(slug) + ".webp",
-         "author": {"@type": "Organization", "name": "United Auto Transport"},
-         "publisher": {"@type": "Organization", "name": "United Auto Transport", "url": B}},
+         "author": {"@type": "Organization", "name": "United-Auto Transport"},
+         "publisher": {"@type": "Organization", "name": "United-Auto Transport", "url": B}},
     ]
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -207,14 +207,14 @@ cards = "\n".join(
     f'      {card(s, 1, f'<span class="blog-date">{d.strftime("%B %-d, %Y")}</span><h3>{e(t)}</h3><p>{e(ds)}</p>')}'
     for d, t, s, ds in posts)
 idx_title = "Car Shipping Blog: Route Guides, Snowbird Tips & Dealer Transport"
-idx_desc = "Car shipping guides, route timelines, snowbird tips and dealer transport advice from United Auto Transport. Get a free quote anytime."
+idx_desc = "Car shipping guides, route timelines, snowbird tips and dealer transport advice from United-Auto Transport. Get a free quote anytime."
 idx = head(idx_title, idx_desc, B + "blog/", "website", [
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": B},
         {"@type": "ListItem", "position": 2, "name": "Blog"}]}]) + f"""<section class="hero-navy section-tight">
   <div class="container" style="max-width:760px;">
     <h1>Car Shipping Blog</h1>
-    <p class="lede mx-auto">Route guides, snowbird tips and dealer transport advice from the United Auto Transport team.</p>
+    <p class="lede mx-auto">Route guides, snowbird tips and dealer transport advice from the United-Auto Transport team.</p>
   </div>
 </section>
 

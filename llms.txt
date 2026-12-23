@@ -1,6 +1,6 @@
-# United Auto Transport
+# United-Auto Transport
 
-> United Auto Transport is a licensed property broker for nationwide car shipping in the United States. It does not haul vehicles itself: it connects customers with independently licensed and insured, FMCSA-verified motor carriers for open and enclosed vehicle transport, door-to-door, in all 50 states, and handles carrier vetting, dispatch, paperwork and support. Specialists answer by phone at (972) 833-2614, Monday to Saturday, 7am to 8pm Central Time, or call back after a callback request on the website.
+> United-Auto Transport is a licensed property broker for nationwide car shipping in the United States. It does not haul vehicles itself: it connects customers with independently licensed and insured, FMCSA-verified motor carriers for open and enclosed vehicle transport, door-to-door, in all 50 states, and handles carrier vetting, dispatch, paperwork and support. Specialists answer by phone at (972) 833-2614, Monday to Saturday, 7am to 8pm Central Time, or call back after a callback request on the website.
 
 Key facts:
 

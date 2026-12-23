@@ -39,7 +39,7 @@ Every broker and interstate carrier should have registration with the Federal Mo
 
 ## Broker vs. carrier: who is who
 
-A **carrier** owns the trucks and moves the car. A **broker** arranges the shipment with a carrier from its network and coordinates the move for you. Both are legitimate and both should be registered with the FMCSA. United Auto Transport is a licensed property broker that connects customers with FMCSA-verified, independently licensed and insured motor carriers. A good broker tells you this clearly and can tell you which carrier is assigned before pickup.
+A **carrier** owns the trucks and moves the car. A **broker** arranges the shipment with a carrier from its network and coordinates the move for you. Both are legitimate and both should be registered with the FMCSA. United-Auto Transport is a licensed property broker that connects customers with FMCSA-verified, independently licensed and insured motor carriers. A good broker tells you this clearly and can tell you which carrier is assigned before pickup.
 
 ## The Bill of Lading and the paperwork you should get
 

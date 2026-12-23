@@ -53,7 +53,7 @@ Moving aged units to another rooftop or a different market can be the difference
 
 ## How carrier vetting works
 
-United Auto Transport is a licensed property broker. We work only with independently licensed and insured carriers, and before a carrier takes your unit we:
+United-Auto Transport is a licensed property broker. We work only with independently licensed and insured carriers, and before a carrier takes your unit we:
 
 - Check DOT and MC authority directly with the FMCSA
 - Verify the carrier's insurance before pickup

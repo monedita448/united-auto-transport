@@ -1,5 +1,5 @@
 /* =========================================================
-   UNITED AUTO TRANSPORT — SINGLE SOURCE OF TRUTH
+   UNITED-AUTO TRANSPORT — SINGLE SOURCE OF TRUTH
    Edit phone number, hours, and tracking IDs here ONLY.
    Every page reads from this file, so a change here updates
    the whole site — no need to hunt through individual HTML files.
@@ -13,7 +13,7 @@
    ========================================================= */
 
 window.UAT_CONFIG = {
-  brandName: "United Auto Transport",
+  brandName: "United-Auto Transport",
 
   phoneDisplay: "(972) 833-2614",
   phoneTel: "+19728332614",

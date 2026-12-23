@@ -14,7 +14,7 @@ internal_links: /blog/bill-of-lading-car-shipping, /blog/how-to-prepare-car-for-
 
 ## Who insures your car during transport
 
-The motor carrier that hauls your car is required to carry insurance, including cargo insurance that covers the vehicles on its truck. United Auto Transport is a licensed property broker: we connect you with FMCSA-verified, independently licensed and insured carriers, and every carrier assigned to your shipment must have active cargo insurance before pickup. See our [carrier liability page](https://www.united-autotransport.com/legal/carrier-liability.html) for details.
+The motor carrier that hauls your car is required to carry insurance, including cargo insurance that covers the vehicles on its truck. United-Auto Transport is a licensed property broker: we connect you with FMCSA-verified, independently licensed and insured carriers, and every carrier assigned to your shipment must have active cargo insurance before pickup. See our [carrier liability page](https://www.united-autotransport.com/legal/carrier-liability.html) for details.
 
 ## What carrier cargo insurance usually covers
 

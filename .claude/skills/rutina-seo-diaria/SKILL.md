@@ -1,9 +1,9 @@
 ---
 name: rutina-seo-diaria
-description: Publica el paquete SEO del día de United Auto Transport (blog EN+ES, imagen, reel con voz, posts en Facebook, Instagram y LinkedIn). Úsala cuando Camilo pida "el post de hoy", "corre la rutina", "publica el día X" o /rutina-seo-diaria.
+description: Publica el paquete SEO del día de United-Auto Transport (blog EN+ES, imagen, reel con voz, posts en Facebook, Instagram y LinkedIn). Úsala cuando Camilo pida "el post de hoy", "corre la rutina", "publica el día X" o /rutina-seo-diaria.
 ---
 
-# Rutina SEO diaria (United Auto Transport)
+# Rutina SEO diaria (United-Auto Transport)
 
 Plan de 30 días: 19-oct a 17-nov 2026, en INGLÉS y ESPAÑOL. Todo se hace desde la raíz del repo (`united-auto-transport`). Carpeta de la campaña: `_seo-campaign/` (abreviada `$SEO`). Responde a Camilo en español.
 

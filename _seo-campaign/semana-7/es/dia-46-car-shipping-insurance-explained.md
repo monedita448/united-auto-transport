@@ -17,7 +17,7 @@ linkedin: "El seguro es una de las primeras preguntas que hace un cliente antes 
 
 ## Quién asegura tu carro durante el transporte
 
-El carrier que transporta tu carro está obligado a tener seguro, incluido un seguro de carga que cubre los vehículos que lleva en su camión. United Auto Transport es un broker de carga con licencia: te conectamos con carriers verificados por la FMCSA, con licencia y seguro propios, y todo carrier asignado a tu envío debe tener un seguro de carga activo antes de la recogida. Mira nuestra [página de responsabilidad del carrier](https://www.united-autotransport.com/legal/carrier-liability.html) (en inglés) para más detalles.
+El carrier que transporta tu carro está obligado a tener seguro, incluido un seguro de carga que cubre los vehículos que lleva en su camión. United-Auto Transport es un broker de carga con licencia: te conectamos con carriers verificados por la FMCSA, con licencia y seguro propios, y todo carrier asignado a tu envío debe tener un seguro de carga activo antes de la recogida. Mira nuestra [página de responsabilidad del carrier](https://www.united-autotransport.com/legal/carrier-liability.html) (en inglés) para más detalles.
 
 ## Qué suele cubrir el seguro de carga del carrier
 

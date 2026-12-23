@@ -42,7 +42,7 @@ Todo broker y todo carrier que cruza estados debe estar registrado con la Admini
 
 ## Broker o carrier: quién es quién
 
-Un **carrier** es dueño de los camiones y mueve el carro. Un **broker** organiza el envío con un carrier de su red y coordina todo por ti. Los dos son legítimos y los dos deben estar registrados con la FMCSA. United Auto Transport es un broker de carga con licencia que conecta a sus clientes con carriers verificados por FMCSA, con licencia y seguro propios. Un buen broker te lo explica claro y te dice qué carrier va a recoger tu carro antes de la recogida.
+Un **carrier** es dueño de los camiones y mueve el carro. Un **broker** organiza el envío con un carrier de su red y coordina todo por ti. Los dos son legítimos y los dos deben estar registrados con la FMCSA. United-Auto Transport es un broker de carga con licencia que conecta a sus clientes con carriers verificados por FMCSA, con licencia y seguro propios. Un buen broker te lo explica claro y te dice qué carrier va a recoger tu carro antes de la recogida.
 
 ## El Bill of Lading y los papeles que debes recibir
 

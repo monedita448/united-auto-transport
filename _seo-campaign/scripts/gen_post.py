@@ -50,7 +50,7 @@ prose = convert(intro) + "\n" + "\n".join(prose_parts)
 t = open(TPL, encoding="utf-8").read()
 old_title = "Shipping a Car to College: Guide for Students and Parents"
 old_desc = "Sending a car to campus? How students and parents ship a car to college door-to-door, when to book around semester breaks and how to prep. Free quote."
-t = t.replace(old_title + " | United Auto Transport", html.escape(title) + " | United Auto Transport")
+t = t.replace(old_title + " | United-Auto Transport", html.escape(title) + " | United-Auto Transport")
 t = t.replace(old_desc, html.escape(desc))
 t = t.replace("ship-car-to-college", slug)
 t = t.replace('"datePublished": "2026-11-14"', f'"datePublished": "{date_iso}"')

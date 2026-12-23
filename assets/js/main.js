@@ -1,5 +1,5 @@
 /* =========================================================
-   UNITED AUTO TRANSPORT — SHARED SITE JS
+   UNITED-AUTO TRANSPORT — SHARED SITE JS
    Vanilla JS, no dependencies, to keep the page light.
    Sections:
    1. Phone number injection (from config.js, single source of truth)

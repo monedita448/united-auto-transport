@@ -103,25 +103,25 @@ def alternates(en_url, es_url):
 
 
 def head(title, desc, url, og_type, ld, alt, img=None):
-    og = f"{B}assets/images/blog/{img}.webp" if img else f"{B}assets/images/og-image.jpg"
+    og = f"{B}assets/images/blog/{img}.webp" if img else f"{B}assets/images/og-image-v2.jpg"
     lds = "\n".join(f'<script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=1)}\n</script>' for x in ld)
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | United Auto Transport</title>
+<title>{e(title)} | United-Auto Transport</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 {alt}
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="es_US">
-<meta property="og:title" content="{e(title)} | United Auto Transport">
+<meta property="og:title" content="{e(title)} | United-Auto Transport">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(title)} | United Auto Transport">
+<meta name="twitter:title" content="{e(title)} | United-Auto Transport">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og}">
 {FONTS}
@@ -174,8 +174,8 @@ for f in sorted(glob.glob(f"{SRC}/semana-*/es/dia-*.md")):
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
          "inLanguage": "es", "datePublished": date.isoformat(), "mainEntityOfPage": url,
          "image": B + "assets/images/blog/" + pic(slug) + ".webp",
-         "author": {"@type": "Organization", "name": "United Auto Transport"},
-         "publisher": {"@type": "Organization", "name": "United Auto Transport", "url": B}},
+         "author": {"@type": "Organization", "name": "United-Auto Transport"},
+         "publisher": {"@type": "Organization", "name": "United-Auto Transport", "url": B}},
     ]
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [
@@ -233,7 +233,7 @@ idx = head("Blog de envío de autos en español", "Guías de envío de autos, ru
            B + "es/blog/", "website", [], f'<link rel="alternate" hreflang="en" href="{B}blog/">\n<link rel="alternate" hreflang="es" href="{B}es/blog/">') + f"""<section class="hero-navy section-tight">
   <div class="container" style="max-width:760px;">
     <h1>Blog de envío de autos</h1>
-    <p class="lede mx-auto">Guías de rutas, consejos para snowbirds y transporte para concesionarios, del equipo de United Auto Transport.</p>
+    <p class="lede mx-auto">Guías de rutas, consejos para snowbirds y transporte para concesionarios, del equipo de United-Auto Transport.</p>
   </div>
 </section>
 

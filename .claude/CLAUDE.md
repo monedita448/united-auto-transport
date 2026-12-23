@@ -1,4 +1,4 @@
-# United Auto Transport: sitio + campaña SEO
+# United-Auto Transport: sitio + campaña SEO
 
 Este repo es el sitio en vivo https://www.united-autotransport.com (GitHub Pages, HTML estático). **Cada push a `main` sale publicado en 1–3 minutos.** No hay CI.
 

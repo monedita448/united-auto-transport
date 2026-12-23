@@ -1,5 +1,5 @@
 /* =========================================================
-   UNITED AUTO TRANSPORT — HERO ROUTE MAP
+   UNITED-AUTO TRANSPORT — HERO ROUTE MAP
    Vanilla JS, no dependencies. Draws the animated overlay on top of the real
    US map (assets/images/us-map.svg, set as the background of .hero-map-wrap in
    style.css), in the map's own coordinate system (viewBox 0 0 975 610):

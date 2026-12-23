@@ -1,5 +1,5 @@
 /* =========================================================
-   UNITED AUTO TRANSPORT — WEBSITE CHAT ASSISTANT (front end)
+   UNITED-AUTO TRANSPORT — WEBSITE CHAT ASSISTANT (front end)
    Loaded only when a visitor clicks the "Chat" button (see main.js), so it adds
    nothing to the page's first load. Talks to the chat Apps Script web app
    (UAT_CONFIG.chatUrl); the AI key never touches the website.
@@ -20,7 +20,7 @@
   var PHONE_DISPLAY = CFG.phoneDisplay || '(972) 833-2614';
   var PHONE_TEL = CFG.phoneTel || '+19728332614';
 
-  var GREETING = "Hi! I'm United Auto Transport's AI assistant. I can answer questions about shipping your vehicle and take your details so a specialist can reach you. What can I help with?";
+  var GREETING = "Hi! I'm United-Auto Transport's AI assistant. I can answer questions about shipping your vehicle and take your details so a specialist can reach you. What can I help with?";
   var CHIPS = ['Get a quote', 'How does shipping work?', 'Open vs. enclosed', "Ship a car that doesn't run"];
 
   var state = { sid: '', messages: [], busy: false, leadTracked: false, returnFocus: null };
@@ -143,12 +143,12 @@
     var root = h('section', 'uat-chat');
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'false');
-    root.setAttribute('aria-label', 'Chat with the United Auto Transport AI assistant');
+    root.setAttribute('aria-label', 'Chat with the United-Auto Transport AI assistant');
     root.hidden = true;
 
     var head = h('header', 'uat-chat-head');
     var title = h('div', 'uat-chat-title');
-    title.appendChild(h('strong', '', 'United Auto Transport'));
+    title.appendChild(h('strong', '', 'United-Auto Transport'));
     title.appendChild(h('span', 'uat-chat-badge', 'AI assistant'));
     var tools = h('div', 'uat-chat-tools');
     var fresh = h('button', 'uat-chat-link', 'New chat');
@@ -390,7 +390,7 @@
     var consent = h('label', 'uat-qf-consent');
     var cb = h('input'); cb.type = 'checkbox'; cb.id = 'uqf-c-' + n;
     var ct = h('span');
-    ct.appendChild(document.createTextNode('I agree that United Auto Transport may call or text me at this number about my shipping request. Message and data rates may apply. Reply STOP to opt out. See our '));
+    ct.appendChild(document.createTextNode('I agree that United-Auto Transport may call or text me at this number about my shipping request. Message and data rates may apply. Reply STOP to opt out. See our '));
     var t1 = h('a', '', 'Terms'); t1.href = '/legal/terms.html'; t1.target = '_blank'; t1.rel = 'noopener';
     var p1 = h('a', '', 'Privacy Policy'); p1.href = '/legal/privacy.html'; p1.target = '_blank'; p1.rel = 'noopener';
     ct.appendChild(t1); ct.appendChild(document.createTextNode(' and ')); ct.appendChild(p1); ct.appendChild(document.createTextNode('.'));

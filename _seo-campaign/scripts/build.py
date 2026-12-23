@@ -33,7 +33,7 @@ ws.freeze_panes="D2"; ws.auto_filter.ref=f"A1:S31"
 
 s=wb.create_sheet("Estrategia")
 rows=[
-["Estrategia SEO 30 días · United Auto Transport"],
+["Estrategia SEO 30 días · United-Auto Transport"],
 [""],
 ["Hallazgos del sitio (revisado 15-oct-2026)"],
 ["• El sitio no tiene blog todavía: /blog/ no responde. Hay que crear la sección /blog/ antes del Día 1 (las URLs sugeridas asumen esa ruta)."],

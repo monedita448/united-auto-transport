@@ -90,7 +90,7 @@ li:after{content:"";position:absolute;left:19px;top:60px;width:12px;height:22px;
 
 def shell(inner):
     return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="road"></div><div class="brand">{LOGO}<div><b>UNITED</b><i>AUTO TRANSPORT</i></div></div>'
+            f'<div class="road"></div><div class="brand">{LOGO}<div><b>UNITED-</b><i>AUTO TRANSPORT</i></div></div>'
             f'<div class="mid">{inner}</div></body></html>')
 
 
