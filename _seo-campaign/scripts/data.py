@@ -42,7 +42,7 @@ DAYS = [
   "snowbird car shipping", "when to ship car to florida for winter; snowbird auto transport tips",
   "Snowbird Car Shipping: When to Book, What to Expect and How to Save",
   "snowbird-car-shipping-guide",
-  "The snowbird car shipping guide: best booking windows, transit times, how to prepare your car and how to avoid peak-season delays. Free quote in minutes.",
+  "The snowbird car shipping guide: best booking windows, transit times, how to prepare your car and how to avoid peak-season delays. Free quote shortly.",
   "H2 What snowbird season means for carriers (Oct–Jan south, Mar–May north) | H2 Best time to book | H2 Popular snowbird lanes (NY, NJ, MA, PA, OH, MI → FL/AZ) | H2 Open vs. enclosed for your car | H2 Prep checklist | H2 Round-trip planning (south + spring return) | H2 FAQ | CTA box",
   f"{BLOG}new-york-to-florida-car-shipping; {OPEN}; {HIW}; {Q}", CTA_Q,
   "Snowbird tip ❄️➡️🌞 Book your car shipment 2–3 weeks before you head south. Carrier space on Florida lanes tightens fast from late October. We handle door-to-door pickup + tracking. Free quote 👉 link in bio #snowbirds #floridawinter",

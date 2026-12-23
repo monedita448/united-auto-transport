@@ -217,7 +217,7 @@
       });
       document.querySelectorAll('[data-cta-callback-copy]').forEach(function (el) {
         el.textContent = state.isOpen
-          ? 'Request a callback — we call shortly'
+          ? 'Request a callback'
           : 'Request a callback — first call at ' + state.openLocal;
       });
     }
@@ -433,7 +433,7 @@
         } else {
           console.log('[callback lead] blocked as likely bot, no closer notified:', payload);
         }
-        form.innerHTML = '<div class="quote-success"><div class="check-circle">✓</div><h3>Got it — hang tight</h3><p>We’re calling ' + payload.phone + ' shortly.</p></div>';
+        form.innerHTML = '<div class="quote-success"><div class="check-circle">✓</div><h3>Got it — hang tight</h3><p>We’ll get back to you at ' + payload.phone + ' shortly.</p></div>';
       });
     });
 

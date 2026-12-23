@@ -278,7 +278,7 @@
   function showFormNow(variant) {
     if (state.busy || hasOpenForm()) return;
     var intro = variant === 'callback'
-      ? 'Happy to help. Fill in this short form and a specialist will call you back.'
+      ? 'Happy to help. Fill in this short form and we will get back to you shortly.'
       : 'Happy to help! Fill in this short form and a specialist will get back to you with your real price.';
     state.messages.push({ role: 'assistant', content: intro });
     addBubble('assistant', intro);

@@ -140,7 +140,7 @@ def cta_band(heading):
     return f"""<section class="section-tight" style="background:var(--navy);">
   <div class="container center" style="color:#fff;">
     <h2 style="color:#fff;">{e(heading)}</h2>
-    <p style="color:#B9CBDF;margin-bottom:22px;">Pide tu cotización gratis, llámanos o déjanos tu número y te llamamos.</p>
+    <p style="color:#B9CBDF;margin-bottom:22px;">Pide tu cotización gratis, llámanos o déjanos tu número y pronto te contactaremos.</p>
     <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
       {BTNS}
     </div>
