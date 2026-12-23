@@ -35,12 +35,12 @@ def convert(section):
     return "\n".join(out)
 
 sections = re.split(r"^## ", body, flags=re.M)
-intro = sections[0].split("\n", 1)[1] if "\n" in sections[0] else ""
+intro = re.sub(r"^# .*\n?", "", sections[0].strip(), count=1, flags=re.M)
 prose_parts, faq = [], []
 for sec in sections[1:]:
     head, rest = sec.split("\n", 1)
     if head.strip() == "FAQ":
-        ls = [x.strip() for x in rest.strip().split("\n") if x.strip()]
+        ls = [x.strip() for x in rest.strip().split("\n") if x.strip() and x.strip() != "---"]
         for i in range(0, len(ls) - 1, 2):
             faq.append((ls[i].strip("*"), ls[i + 1]))
     else:
@@ -53,9 +53,10 @@ old_desc = "Sending a car to campus? How students and parents ship a car to coll
 t = t.replace(old_title + " | United-Auto Transport", html.escape(title) + " | United-Auto Transport")
 t = t.replace(old_desc, html.escape(desc))
 t = t.replace("ship-car-to-college", slug)
+t = re.sub(r"assets/images/blog/[^\"\s]*?\.webp", f"assets/images/blog/{img}.webp", t)
 t = t.replace('"datePublished": "2026-11-14"', f'"datePublished": "{date_iso}"')
-t = t.replace("A Guide for Students and Parents", title)
 t = t.replace("Shipping a Car to College: A Guide for Students and Parents", html.escape(title))
+t = t.replace("A Guide for Students and Parents", title)
 t = re.sub(r'<link rel="alternate" hreflang="es"[^\n]*\n', "", t)
 t = re.sub(r'<p style="margin:0 0 10px;"><a href="../es/blog/[^\n]*\n', "", t)
 t = t.replace("Blog · November 14, 2026", f"Blog · {date_txt}")
