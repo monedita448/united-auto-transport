@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/images/home/hero.webp" as="image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/css/style.min.css">
-<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -263,13 +263,60 @@
       <div>
         <span class="eyebrow">Coast-to-Coast Route Network</span>
         <h2>Routes connecting major US hubs</h2>
-        <p>We connect you with FMCSA-verified carriers in all 50 states.</p>
+        <p>Tap a city or a route to see the distance and typical transit time, then ask for your price.</p>
       </div>
-      <a href="routes/index.html" class="btn btn-outline">See car shipping routes <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <div class="rm-tools">
+        <div class="rm-tabs" role="group" aria-label="Show routes">
+          <button type="button" data-rm-filter="all" aria-pressed="true">Hot routes</button>
+          <button type="button" data-rm-filter="texas" aria-pressed="false">Texas</button>
+          <button type="button" data-rm-filter="coast" aria-pressed="false">Coast to coast</button>
+          <button type="button" data-rm-filter="snow" aria-pressed="false">Snowbird</button>
+        </div>
+        <button type="button" class="rm-tiltbtn" data-rm-tilt aria-pressed="true">3D view</button>
+      </div>
     </div>
-    <div class="h2-mapbox">
-      <div class="hero-map-wrap" aria-hidden="true"><svg class="hero-map" id="heroMap" viewBox="0 0 975 610" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <div class="rm-view" id="routeMap">
+          <div class="rm-stage">
+            <svg class="rm-lines" viewBox="0 0 975 610" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="rm-chips"></div>
+      </div>
+      <aside class="rm-panel">
+        <span class="rm-tag">Selected route · door to door</span>
+        <h3 data-rm-title>Dallas, TX → Miami, FL</h3>
+        <dl>
+          <div><dt>Distance</dt><dd data-rm-miles>About 1,310 miles</dd></div>
+          <div><dt>Typical transit</dt><dd data-rm-days>3–6 days</dd></div>
+        </dl>
+        <div class="rm-kind" role="group" aria-label="Carrier type">
+          <button type="button" data-rm-transport="Open" aria-pressed="true">Open</button>
+          <button type="button" data-rm-transport="Enclosed" aria-pressed="false">Enclosed</button>
+        </div>
+        <form data-callback-form data-capture-utm>
+          <div class="callback-form">
+            <label for="rm-name" class="sr-only">Your name (optional)</label>
+            <input type="text" id="rm-name" name="visitor_name" placeholder="Your name (optional)" autocomplete="off">
+            <label for="rm-phone" class="sr-only">Your phone number</label>
+            <input type="tel" id="rm-phone" name="callback_phone" placeholder="Your phone number" autocomplete="off" required>
+            <button type="submit" class="btn btn-block rm-go">Get my price for this route</button>
+          </div>
+          <input type="hidden" name="callback_name">
+          <div class="hp-field" aria-hidden="true">
+            <label for="rm-trap">Leave this field blank</label>
+            <input type="text" id="rm-trap" name="zz_trap_field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other">
+          </div>
+          <input type="hidden" data-utm-field="utm_source" name="utm_source">
+          <input type="hidden" data-utm-field="utm_medium" name="utm_medium">
+          <input type="hidden" data-utm-field="utm_campaign" name="utm_campaign">
+          <p class="callback-note" data-consent-notice>By requesting a callback, you agree to our <a href="legal/terms.html">Terms</a> and <a href="legal/privacy.html">Privacy Policy</a>, and that United-Auto Transport may call or text you at this number about your request. Message and data rates may apply. Reply STOP to opt out.</p>
+        </form>
+        <p class="rm-small">Distance and transit time are estimates, not guarantees. <a href="get-a-quote.html">Enter your full vehicle details →</a></p>
+      </aside>
     </div>
+    <p class="rm-more"><a href="routes/index.html">See car shipping routes →</a></p>
   </div>
 </section>
 
@@ -320,7 +367,7 @@
         </div>
       </article>
       <article class="pcard span7">
-        <img src="assets/images/home/inoperable.webp" alt="Non-running SUV being winched onto a tow carrier" loading="lazy">
+        <img src="assets/images/home/inoperable-v2.webp" alt="Non-running car on a flatbed truck with the winch cable attached" loading="lazy">
         <div class="pbody">
           <span class="tag">Non-running cars</span>
           <h3>Inoperable Vehicle Shipping</h3>
@@ -477,7 +524,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.min.js" defer></script>
-<script src="assets/js/hero-map.js" defer></script>
+<script src="assets/js/route-map.js" defer></script>
 <script src="assets/js/home.js" defer></script>
 </body>
 </html>
