@@ -23,7 +23,7 @@ def convert(section):
         if mode: out.append(f"</{mode}>"); mode = None
     for ln in lines:
         s = ln.strip()
-        if not s: close(); continue
+        if not s or s == "---": close(); continue
         m_ul = re.match(r"^- (.*)", s); m_ol = re.match(r"^\d+\. (.*)", s)
         if m_ul or m_ol:
             tag = "ul" if m_ul else "ol"
