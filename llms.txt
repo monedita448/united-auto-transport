@@ -5,6 +5,7 @@
 Key facts:
 
 - Role: auto transport broker (not a carrier). The assigned carrier physically transports the vehicle.
+- Broker authority: operated by Utility Connect LLC, FMCSA-authorized Broker of Property, USDOT 4061390, MC-1541115 (FMCSA SAFER: https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4061390).
 - Carrier vetting before assignment: active DOT and MC authority checked in the FMCSA database, a current certificate of insurance from the carrier's underwriter, and safety and performance history.
 - Pickup and delivery: door-to-door at no extra cost, as close to the address as the truck can safely get, or at a nearby meeting spot. Terminal-to-terminal is not the default.
 - Inspection: the vehicle's condition is recorded on the Bill of Lading (BOL) at pickup and checked again at delivery. Damage must be noted on the delivery BOL; claims go to the carrier's insurance with the broker's help.
