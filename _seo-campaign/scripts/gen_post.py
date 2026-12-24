@@ -50,8 +50,15 @@ prose = convert(intro) + "\n" + "\n".join(prose_parts)
 t = open(TPL, encoding="utf-8").read()
 old_title = "Shipping a Car to College: Guide for Students and Parents"
 old_desc = "Sending a car to campus? How students and parents ship a car to college door-to-door, when to book around semester breaks and how to prep. Free quote."
-t = t.replace(old_title + " | United-Auto Transport", html.escape(title) + " | United-Auto Transport")
+full_title = title + " | United-Auto Transport"
+seo_title = full_title if len(full_title) <= 60 else title  # Google cuts titles past ~60 characters
+t = re.sub(r"<title>.*?</title>", lambda m: "<title>" + html.escape(seo_title) + "</title>", t, count=1)
+t = t.replace(old_title + " | United-Auto Transport", html.escape(full_title))
+tpl_desc = re.search(r'<meta name="description" content="(.*?)"', t).group(1)
+t = t.replace(tpl_desc, html.escape(desc))
 t = t.replace(old_desc, html.escape(desc))
+if not 70 <= len(desc) <= 160:
+    print(f"WARNING: meta_description is {len(desc)} characters; keep it between 70 and 160")
 t = t.replace("ship-car-to-college", slug)
 t = re.sub(r"assets/images/blog/[^\"\s]*?\.webp", f"assets/images/blog/{img}.webp", t)
 t = t.replace('"datePublished": "2026-11-14"', f'"datePublished": "{date_iso}"')

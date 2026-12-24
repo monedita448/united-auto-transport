@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Ship your car anywhere in the US. Call or leave your number and we’ll get back to you shortly. Open and enclosed transport, FMCSA-verified carriers.">
 <meta name="twitter:image" content="https://www.united-autotransport.com/assets/images/og-image-v2.jpg">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/images/home/hero.webp" as="image">
+<link rel="preload" href="assets/images/home/hero.webp" as="image" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/css/style.min.css">
 <link rel="stylesheet" href="assets/css/home.css?v=3">
@@ -40,6 +40,10 @@
       "image": "https://www.united-autotransport.com/assets/images/og-image-v2.jpg",
       "description": "Nationwide auto transport broker connecting customers with FMCSA-verified open and enclosed carriers. Specialists are available Monday to Saturday, 7am to 8pm Central Time.",
       "telephone": "+1-972-833-2614",
+      "sameAs": [
+        "https://www.facebook.com/unitedautotransportoficial/",
+        "https://www.instagram.com/unitedautotransport_/"
+      ],
       "areaServed": {
         "@type": "Country",
         "name": "United States"
@@ -336,7 +340,7 @@
           <span class="tag">Extra protection</span>
           <h3>Enclosed Auto Transport</h3>
           <p>Full protection for luxury, exotic, and classic vehicles — fully shielded from the elements.</p>
-          <a href="services/enclosed-auto-transport.html" class="btn btn-outline" aria-label="Learn more about enclosed auto transport">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="services/enclosed-auto-transport.html" class="btn btn-outline">Enclosed auto transport <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="pcard span5">
@@ -345,7 +349,7 @@
           <span class="tag">Most popular</span>
           <h3>Open Auto Transport</h3>
           <p>Cost-effective, widely available shipping for everyday commuter vehicles, SUVs, and trucks.</p>
-          <a href="services/open-auto-transport.html" class="btn btn-outline" aria-label="Learn more about open auto transport">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="services/open-auto-transport.html" class="btn btn-outline">Open auto transport <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="pcard span5">
@@ -354,7 +358,7 @@
           <span class="tag">Dealers &amp; collectors</span>
           <h3>Dealer Auto Transport</h3>
           <p>Auction purchases, dealer trades and multi-vehicle moves, nationwide.</p>
-          <a href="dealers/index.html" class="btn btn-outline" aria-label="Learn more about dealer auto transport">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="dealers/index.html" class="btn btn-outline">Dealer auto transport <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="pcard span7">
@@ -363,7 +367,7 @@
           <span class="tag">Driveway pickup</span>
           <h3>Door-to-Door Logistics</h3>
           <p>Pickup and delivery as close to your driveway as safely possible, with nearby meetup points when needed.</p>
-          <a href="services/door-to-door-auto-transport.html" class="btn btn-outline" aria-label="Learn more about door-to-door car shipping">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="services/door-to-door-auto-transport.html" class="btn btn-outline">Door-to-door car shipping <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="pcard span7">
@@ -372,7 +376,7 @@
           <span class="tag">Non-running cars</span>
           <h3>Inoperable Vehicle Shipping</h3>
           <p>Winch-equipped flatbeds and rollback carriers safely load vehicles that can't move under their own power.</p>
-          <a href="services/inoperable-vehicle-shipping.html" class="btn btn-outline" aria-label="Learn more about inoperable vehicle shipping">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="services/inoperable-vehicle-shipping.html" class="btn btn-outline">Inoperable vehicle shipping <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="pcard span5">
@@ -381,7 +385,7 @@
           <span class="tag">When timing matters</span>
           <h3>Expedited Car Shipping</h3>
           <p>Priority dispatching, dedicated tracking, and compressed pickup windows when timing matters most.</p>
-          <a href="services/expedited-car-shipping.html" class="btn btn-outline" aria-label="Learn more about expedited car shipping">Learn more <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
+          <a href="services/expedited-car-shipping.html" class="btn btn-outline">Expedited car shipping <svg class="icon" width="14" height="14"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -522,7 +526,7 @@
   <a href="#callback" class="btn btn-navy">Callback</a>
 </div>
 
-<script src="assets/js/config.js"></script>
+<script src="assets/js/config.js" defer></script>
 <script src="assets/js/main.min.js" defer></script>
 <script src="assets/js/route-map.js" defer></script>
 <script src="assets/js/home.js" defer></script>

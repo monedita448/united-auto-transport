@@ -22,6 +22,12 @@ FONTS = tpl[tpl.index('<link rel="preload" href="/assets/fonts/'):tpl.index('<!-
 e = html.escape
 
 
+def seo_title(t):
+    """Browser/search title: add the brand only while it stays within 60 characters (Google cuts longer ones)."""
+    full = t + " | United-Auto Transport"
+    return full if len(full) <= 60 else t
+
+
 # ---- Blog pictures -------------------------------------------------------------------------------------------
 # Every post has a cover photo assets/images/blog/<slug>.webp (1024x683) and a card thumbnail <slug>-sm.webp (600x400).
 # A post that has no photo of its own yet borrows a generic one chosen from words in its slug, so a new post always
@@ -99,7 +105,7 @@ def head(title, desc, url, og_type, ld, img=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | United-Auto Transport</title>
+<title>{e(seo_title(title))}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
