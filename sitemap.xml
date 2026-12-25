@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://www.united-autotransport.com/blog/first-car-shipment-what-to-expect.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
     <loc>https://www.united-autotransport.com/blog/dealer-holiday-delivery-out-of-state.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
@@ -678,6 +682,12 @@
   <url>
     <loc>https://www.united-autotransport.com/es/blog/washington-to-california-car-shipping.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.united-autotransport.com/es/blog/first-car-shipment-what-to-expect.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

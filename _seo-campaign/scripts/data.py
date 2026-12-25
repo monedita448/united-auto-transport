@@ -42,7 +42,7 @@ DAYS = [
   "snowbird car shipping", "when to ship car to florida for winter; snowbird auto transport tips",
   "Snowbird Car Shipping: When to Book, What to Expect and How to Save",
   "snowbird-car-shipping-guide",
-  "The snowbird car shipping guide: best booking windows, transit times, how to prepare your car and how to avoid peak-season delays. Free quote shortly.",
+  "The snowbird car shipping guide: best booking windows, transit times, how to prepare your car and how to avoid peak-season delays. Free quote in minutes.",
   "H2 What snowbird season means for carriers (Oct–Jan south, Mar–May north) | H2 Best time to book | H2 Popular snowbird lanes (NY, NJ, MA, PA, OH, MI → FL/AZ) | H2 Open vs. enclosed for your car | H2 Prep checklist | H2 Round-trip planning (south + spring return) | H2 FAQ | CTA box",
   f"{BLOG}new-york-to-florida-car-shipping; {OPEN}; {HIW}; {Q}", CTA_Q,
   "Snowbird tip ❄️➡️🌞 Book your car shipment 2–3 weeks before you head south. Carrier space on Florida lanes tightens fast from late October. We handle door-to-door pickup + tracking. Free quote 👉 link in bio #snowbirds #floridawinter",
@@ -391,7 +391,7 @@ Q4[37] = {'fecha': '2026-11-24', 'gancho': 'Invierno', 'ugc': True, 'social_only
 DAYS.append(('Guía', 'Todos', 'thanksgiving car shipping', 'car shipping holiday week; auto transport thanksgiving schedule; ship car thanksgiving', 'Car Shipping During Thanksgiving Week: What Changes', 'thanksgiving-week-car-shipping', 'Shipping a car during Thanksgiving week? What changes with carriers, pickups and deliveries over the holiday, and how to keep your dates on track.', 'H2 Do carriers run on Thanksgiving week? | H2 Pickup and delivery around the holiday | H2 Who needs to be there (and the Bill of Lading) | H2 Tips to keep your dates | H2 FAQ | CTA box', f'{BLOG}holiday-car-shipping-deadlines-2026.html; {HIW}; {Q}', CTA_Q, "Shipping a car this Thanksgiving week? 🦃 Carriers keep rolling, but holiday schedules shift. Here's how to keep your dates on track. Free quote, link in bio #thanksgiving #carshipping", 'Shipping a car during Thanksgiving week? Carriers keep running, but plan for holiday schedules and make sure someone can sign the Bill of Lading. Free quote today.', "Carriers keep running through Thanksgiving week, but schedules shift. Here's what changes for pickups and deliveries over the holiday, and how customers can keep their dates on track. #autotransport #logistics #thanksgiving", "Asunto: Shipping a car on Thanksgiving week? Here's what changes"))
 Q4[38] = {'fecha': '2026-11-25', 'gancho': 'Semana de Thanksgiving', 'ugc': False, 'social_only': False}
 # Día 39: jue 2026-11-26
-DAYS.append(('Social festivo', 'Todos', 'thanksgiving car shipping', 'happy thanksgiving auto transport; car shipping thank you', 'Happy Thanksgiving from United-Auto Transport', 'happy-thanksgiving-2026', 'Happy Thanksgiving from United-Auto Transport. Thank you to our customers and to the carrier drivers on the road this holiday. Free quote.', 'Social only: thank-you post for customers and carrier drivers | soft free-quote CTA', 'https://www.united-autotransport.com/get-a-quote.html', CTA_Q, "Happy Thanksgiving! 🦃 Thank you for trusting us with your cars this year, and thank you to every carrier driver on the road this holiday. Planning a move after the holiday? Free quote, link in bio #thanksgiving #grateful #carshipping", 'Happy Thanksgiving from United-Auto Transport. Thank you to our customers and to the carrier drivers on the road this week. Planning a move? Get a free quote.', 'Happy Thanksgiving from United-Auto Transport. This season we are grateful for the customers who trust us with their vehicles and for the carrier drivers who keep cars moving through the holidays. #thanksgiving #autotransport #gratitude', 'Asunto: Happy Thanksgiving from United-Auto Transport'))
+DAYS.append(('Social festivo', 'Todos', 'thanksgiving car shipping', 'happy thanksgiving auto transport; car shipping thank you', 'Happy Thanksgiving from United Auto Transport', 'happy-thanksgiving-2026', 'Happy Thanksgiving from United Auto Transport. Thank you to our customers and to the carrier drivers on the road this holiday. Free quote.', 'Social only: thank-you post for customers and carrier drivers | soft free-quote CTA', 'https://www.united-autotransport.com/get-a-quote.html', CTA_Q, "Happy Thanksgiving! 🦃 Thank you for trusting us with your cars this year, and thank you to every carrier driver on the road this holiday. Planning a move after the holiday? Free quote, link in bio #thanksgiving #grateful #carshipping", 'Happy Thanksgiving from United Auto Transport. Thank you to our customers and to the carrier drivers on the road this week. Planning a move? Get a free quote.', 'Happy Thanksgiving from United Auto Transport. This season we are grateful for the customers who trust us with their vehicles and for the carrier drivers who keep cars moving through the holidays. #thanksgiving #autotransport #gratitude', 'Asunto: Happy Thanksgiving from United Auto Transport'))
 Q4[39] = {'fecha': '2026-11-26', 'gancho': 'Thanksgiving (26-nov)', 'ugc': True, 'social_only': True}
 # Día 40: vie 2026-11-27
 DAYS.append(('Segmento', 'Compradores online', 'ship a car bought online', 'ship car bought out of state; black friday car deal shipping; ship car from dealer to home', 'Bought a Car on Black Friday? How to Ship It Home', 'ship-car-bought-black-friday', 'Bought a car online or out of state on Black Friday? How to ship it home door-to-door, what to ask the dealer, the documents you need and how to inspect it on the BOL.', 'H2 Why Black Friday buyers ship instead of drive | H2 Coordinate pickup with the selling dealer | H2 Documents and keys | H2 Open vs. enclosed for a new car | H2 Inspecting at delivery on the Bill of Lading | H2 How to book | H2 FAQ | CTA box', 'https://www.united-autotransport.com/blog/dealer-home-delivery-out-of-state-buyers.html; https://www.united-autotransport.com/blog/bill-of-lading-car-shipping.html; https://www.united-autotransport.com/blog/open-vs-enclosed-car-transport.html; https://www.united-autotransport.com/get-a-quote.html', 'Free quote: https://www.united-autotransport.com/get-a-quote.html', "Scored a Black Friday deal out of state? 🛒🚗 Skip the long drive home. We pick up at the dealer and deliver door-to-door with FMCSA-verified carriers. Free quote, link in bio #blackfriday #newcar #carshipping", 'Bought a car out of state on Black Friday? We pick it up at the dealer and deliver it to your door with FMCSA-verified carriers. Get your free quote today.', "Black Friday car deals often mean buying out of state. Our guide walks buyers through shipping the car home: coordinating pickup with the selling dealer, documents, open vs. enclosed and inspecting on the Bill of Lading. #autotransport #blackfriday #carbuying", 'Asunto: Bought a car on Black Friday? Ship it home door-to-door'))
@@ -478,7 +478,7 @@ Q4[66] = {'fecha': '2026-12-23', 'gancho': 'Año nuevo', 'ugc': False, 'social_o
 DAYS.append(('Social festivo', 'Todos', "", "", 'Holiday thanks to our customers and carrier drivers', 'holiday-thanks-2026', "", "", "", "", "", "", "", ""))
 Q4[67] = {'fecha': '2026-12-24', 'gancho': 'Nochebuena (24-dic)', 'ugc': False, 'social_only': True}
 # Día 68: vie 2026-12-25
-DAYS.append(('Social festivo', 'Todos', "", "", 'Merry Christmas from United-Auto Transport', 'merry-christmas-2026', "", "", "", "", "", "", "", ""))
+DAYS.append(('Social festivo', 'Todos', "", "", 'Merry Christmas from United Auto Transport', 'merry-christmas-2026', "", "", "", "", "", "", "", ""))
 Q4[68] = {'fecha': '2026-12-25', 'gancho': 'Navidad (25-dic)', 'ugc': True, 'social_only': True}
 # Día 69: sáb 2026-12-26
 DAYS.append(('Ruta', 'Mudanza', "", "", 'Arizona to California Car Shipping', 'arizona-to-california-car-shipping', "", "", "", "", "", "", "", ""))
@@ -498,3 +498,71 @@ Q4[73] = {'fecha': '2026-12-30', 'gancho': 'Fin de año (30-dic)', 'ugc': False,
 # Día 74: jue 2026-12-31
 DAYS.append(('Social festivo', 'Todos', "", "", 'Happy New Year: book your 2027 move with a free quote', 'happy-new-year-2027', "", "", "", "", "", "", "", ""))
 Q4[74] = {'fecha': '2026-12-31', 'gancho': 'Año Nuevo (31-dic)', 'ugc': True, 'social_only': True}
+
+# --- 2026-12-25: Camilo chose (decision card) that the daily routine publishes the year-end blog calendar
+# (_seo-campaign/calendario-publicacion.json) in EN+ES for Dec 25-31. EN posts are built with
+# _seo-campaign/scripts/publicar_dia.py <date> from _seo-campaign/semana-10/*.md; these entries replace days 68-74.
+_YE = [
+ (68, 'Guía', 'Primer envío', 'first car shipment what to expect', 'how car shipping works; car shipping process step by step; first time shipping a car',
+  'Your First Car Shipment: What to Expect From Quote to Delivery', 'first-car-shipment-what-to-expect',
+  'Shipping a car for the first time? Here is what happens from quote to delivery: pickup windows, the carrier, the Bill of Lading and how to stay informed. Free quote.',
+  'H2 Get a quote | H2 Book and confirm | H2 Prepare the car | H2 Pickup and the Bill of Lading | H2 Tracking and updates | H2 Delivery | H2 FAQ',
+  "First time shipping a car? 🚗 Here is the whole process, step by step: quote, booking, pickup and the Bill of Lading (BOL), updates on the road and door-to-door delivery. Merry Christmas from our team, and we're open every day through the holidays. Free quote, link in bio #carshipping #autotransport #merrychristmas",
+  "Shipping a car for the first time? Our new guide walks you through every step, from the quote to signing the Bill of Lading at delivery. We're open every day through the holidays. Get your free quote today.",
+  "Most of our customers ship a car only once or twice in their lives, so the process is new to them. Our new guide explains each step in plain words: the quote, the pickup window, the Bill of Lading (BOL), updates in transit and delivery. Merry Christmas to everyone on the road today. #autotransport #carshipping #logistics",
+  "Asunto: Shipping a car for the first time? Here's what happens"),
+ (69, 'Guía', 'Todos', 'car shipping glossary', 'what is a bill of lading car shipping; carrier vs broker; terminal-to-terminal vs door-to-door',
+  'Car Shipping Glossary: BOL, Carrier, Broker and Other Key Terms', 'car-shipping-glossary',
+  'Confused by car shipping terms? A plain guide to BOL, carrier, broker, terminal-to-terminal, door-to-door, open and enclosed transport, and what each one means for you. Free quote.',
+  'H2 Key terms | H2 Why the terms matter | H2 FAQ',
+  "BOL, carrier, broker, door-to-door, enclosed... 🤔 Car shipping has its own language. Our plain-English glossary explains each term so you know exactly what you're booking. Open every day through the holidays. Free quote, link in bio #carshipping #autotransport #cartips",
+  "New to car shipping? Our glossary explains BOL, carrier, broker, door-to-door, open and enclosed transport in plain words. Open every day through the holidays. Get your free quote.",
+  "Clear words build trust. We published a plain-English glossary of the car shipping terms customers ask about most: Bill of Lading (BOL), carrier, broker, terminal-to-terminal, door-to-door, open and enclosed. #autotransport #carshipping #customerexperience",
+  "Asunto: BOL, carrier, broker: car shipping terms made simple"),
+ (70, 'Guía', 'Todos', 'inspect car at delivery checklist', 'car shipping delivery inspection; what to do if car is damaged during shipping; bill of lading delivery',
+  'Inspecting Your Car at Delivery: A Simple Checklist', 'inspect-car-at-delivery-checklist',
+  'What to check when your car is delivered: compare it to your pickup photos and the Bill of Lading, note any damage before signing, and keep your records. Free quote.',
+  'H2 Before the driver arrives | H2 Check the car | H2 Note any differences on the BOL | H2 After you sign | H2 FAQ',
+  "Your car just arrived 🚚✅ Before you sign, take 10 minutes: compare it with your pickup photos and the Bill of Lading (BOL), walk around the car and note anything new before signing. Our simple delivery checklist inside. Open every day through the holidays. Free quote, link in bio #carshipping #autotransport #cartips",
+  "Getting a car delivered? Use our simple checklist: compare it to your pickup photos and the Bill of Lading before you sign. Open every day through the holidays. Get your free quote.",
+  "Delivery day is the last step of every shipment, and a careful inspection protects everyone: the customer, the carrier and us. Our new checklist explains how to compare the car with the pickup photos and the Bill of Lading (BOL) before signing. #autotransport #carshipping #logistics",
+  "Asunto: Your car is here: what to check before you sign"),
+ (71, 'Guía', 'Mudanza', 'shipping car before a move', 'moving and shipping a car timeline; when to book car shipping for a move; relocation car shipping',
+  'Shipping a Car Before a Move: A 30-Day Timeline', 'shipping-car-before-a-move-timeline',
+  'Moving to a new home and shipping your car? A 30-day timeline for booking, preparing the car, and coordinating pickup and delivery around your move. Free quote.',
+  'H2 30 days out | H2 2 weeks out | H2 1 week out | H2 Pickup day | H2 Delivery day | H2 FAQ',
+  "Moving in the new year? 📦🚗 Here's a 30-day timeline to ship your car without stress: when to book, how to prep the car and how to line up pickup and door-to-door delivery with your move. Open every day through the holidays. Free quote, link in bio #moving #carshipping #relocation",
+  "Moving soon? Our 30-day timeline shows when to book, how to prepare your car and how to plan pickup and delivery around your move. Open every day through the holidays. Get your free quote.",
+  "January is a big month for relocations. Our new 30-day timeline helps families and relocating employees plan car shipping around a move: booking, preparing the car, pickup and door-to-door delivery. #relocation #autotransport #carshipping",
+  "Asunto: Moving in January? Your 30-day car shipping plan"),
+ (72, 'Ruta', 'Snowbirds', 'snowbird car shipping 2027', 'ship car to florida for winter; ship car to arizona snowbird; snowbird return trip car shipping',
+  'Snowbird Car Shipping: Planning Your 2027 Season', 'snowbird-car-shipping-2027-season-planning',
+  'Planning to winter in Florida or Arizona in 2027? How snowbirds plan car shipping: when to book, open vs. enclosed, and how to plan the return trip in spring. Free quote.',
+  'H2 When to plan | H2 Choose the right service | H2 Plan the spring return | H2 Keep the car ready | H2 FAQ',
+  "Snowbirds, let's plan 2027 ☀️🚗 When to book, open or enclosed transport, and how to plan the spring return so your car is waiting for you. Door-to-door to Florida and Arizona. Open every day through the holidays. Free quote, link in bio #snowbird #florida #arizona",
+  "Snowbird season 2027: plan your car shipping to Florida or Arizona now, including the spring return. Door-to-door, open or enclosed. Open every day through the holidays. Free quote.",
+  "Snowbird routes to Florida and Arizona are some of our busiest lanes. Our new planning guide covers when to book, open vs. enclosed transport and how to plan the spring return trip early. #snowbird #autotransport #carshipping",
+  "Asunto: Snowbirds: plan your 2027 car shipping now"),
+ (73, 'Guía', 'Todos', 'car shipping transit time', 'how long does car shipping take; car shipping delays winter; pickup window car shipping',
+  'What Affects Car Shipping Transit Time', 'what-affects-car-shipping-transit-time',
+  'Why do car shipping transit times vary? The main factors are distance, route, weather, carrier schedules and pickup windows, and how to plan around them. Free quote.',
+  'H2 Distance and route | H2 Carrier schedules | H2 Weather | H2 Pickup windows | H2 Season and holidays | H2 How to plan | H2 FAQ',
+  "How long will my car take to arrive? ⏱️ It depends on distance, route, weather, carrier schedules and the pickup window. Here's how each one works and how to plan around it. Open every day through the holidays. Free quote, link in bio #carshipping #autotransport #cartips",
+  "How long does car shipping take? Distance, route, weather, carrier schedules and pickup windows all play a part. Learn how to plan around them. Open every day through the holidays. Free quote.",
+  "Transit time is the question we hear most. Our new guide explains the real factors behind it (distance, route, weather, carrier schedules, pickup windows and the season) and how customers can plan around them. #autotransport #logistics #carshipping",
+  "Asunto: How long will your car shipment take?"),
+ (74, 'Guía', 'Todos', 'year end car shipping checklist', 'ship car in january; new year car shipping; book car transport early',
+  'Year-End Car Shipping Checklist for the New Year', 'year-end-car-shipping-checklist',
+  'Planning to ship a car in the new year? A year-end checklist: confirm your documents, book early, prepare the car and plan your pickup window. Free quote.',
+  'H2 Before you book | H2 Before pickup | H2 At pickup and delivery | H2 Ask us | H2 FAQ',
+  "Happy New Year from United Auto Transport! 🎉🚗 Shipping a car in 2027? Our year-end checklist covers documents, booking early, prepping the car and planning your pickup window. Thank you for trusting us this year. Free quote, link in bio #happynewyear #carshipping #autotransport",
+  "Happy New Year! Shipping a car in 2027? Use our year-end checklist: documents, early booking, car prep and your pickup window. Get your free quote.",
+  "Thank you to every customer and carrier driver who trusted us in 2026. To start 2027 well, we published a year-end car shipping checklist: documents, booking early, preparing the car and planning the pickup window. Happy New Year. #autotransport #carshipping #newyear",
+  "Asunto: Happy New Year: your 2027 car shipping checklist"),
+]
+for _d, _t, _s, _kw, _kw2, _ti, _sl, _me, _ou, _fb, _gb, _li, _em in _YE:
+    DAYS[_d - 1] = (_t, _s, _kw, _kw2, _ti, _sl, _me, _ou,
+                    "https://www.united-autotransport.com/blog/how-to-prepare-car-for-transport.html; https://www.united-autotransport.com/get-a-quote.html",
+                    "Free quote: https://www.united-autotransport.com/get-a-quote.html", _fb, _gb, _li, _em)
+    Q4[_d]['social_only'] = False
+    Q4[_d]['ugc'] = False
