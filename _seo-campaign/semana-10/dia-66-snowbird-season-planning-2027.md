@@ -1,7 +1,7 @@
 ---
 title: "Snowbird Car Shipping: Planning Your 2027 Season"
 slug: /blog/snowbird-car-shipping-2027-season-planning
-meta_description: "Planning to winter in Florida or Arizona in 2027? How snowbirds plan car shipping: when to book, open vs. enclosed, and how to plan the return trip in spring. Free quote."
+meta_description: "Wintering in Florida or Arizona in 2027? When to book car shipping, open vs. enclosed, and how to plan the spring return trip. Free quote."
 ---
 
 # Snowbird Car Shipping: Planning Your 2027 Season
