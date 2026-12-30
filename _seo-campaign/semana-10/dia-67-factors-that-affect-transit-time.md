@@ -1,7 +1,7 @@
 ---
 title: "What Affects Car Shipping Transit Time"
 slug: /blog/what-affects-car-shipping-transit-time
-meta_description: "Why do car shipping transit times vary? The main factors are distance, route, weather, carrier schedules and pickup windows, and how to plan around them. Free quote."
+meta_description: "Why do car shipping transit times vary? Distance, route, weather, carrier schedules and pickup windows, and how to plan around them. Free quote."
 ---
 
 # What Affects Car Shipping Transit Time
